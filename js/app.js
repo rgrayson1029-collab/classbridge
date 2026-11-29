@@ -40,6 +40,17 @@ const subjectDatabase = {
 
         "COMMON SUBJECTS": [
             { name: "Mathematics", code: "0580", tier: true }
+        ],
+
+        "LANGUAGES": [
+            { name: "Hindi as a Second Language", code: "0549" },
+            { name: "French – Foreign Language", code: "0520" },
+            { name: "First Language English (FLE)", code: "0500" },
+            { name: "English as a Second Language (ESL)", code: "0510" }
+        ],
+
+        "HUMANITIES": [
+            { name: "Psychology", code: "0266" }
         ]
     },
 
@@ -55,6 +66,20 @@ const subjectDatabase = {
             { name: "Economics", code: "9708" },
             { name: "Business Studies", code: "9609" },
             { name: "Mathematics", code: "9709" }
+        ],
+
+        "LANGUAGES": [
+            { name: "Hindi Language", code: "8687" },
+            { name: "Hindi Literature", code: "8675" },
+            { name: "French Language", code: "8028" },
+            { name: "English Language", code: "9093" },
+            { name: "English General Paper", code: "8021" }
+
+        ], 
+           
+        "HUMANITIES": [
+            { name: "Psychology", code: "9990" },
+
         ]
     },
 
@@ -70,6 +95,16 @@ const subjectDatabase = {
             { name: "Economics", code: "9708" },
             { name: "Business Studies", code: "9609" },
             { name: "Mathematics", code: "9709" }
+        ],
+
+        "LANGUAGES": [
+            { name: "Hindi", code: "9687" },
+            { name: "French Language", code: "9898" },
+            { name: "English Language", code: "9093" }
+        ],
+
+        "HUMANITIES": [
+            { name: "Psychology", code: "9990" }
         ]
     }
 };
@@ -247,6 +282,8 @@ const subjectGrid = document.getElementById("dashboard-subjects");
 
 
 function loadDashboard() {
+    console.log("Saved grade:", localStorage.getItem("studentGrade"));
+console.log("Saved subjects:", localStorage.getItem("studentSubjects"));
     const subjectGrid = document.getElementById("dashboard-subjects");
 
     if (!subjectGrid) return;
@@ -2575,7 +2612,7 @@ const chapterDatabase = {
             "External Influences on Business Activity"
         ],
 
-        "Mathematics": [
+               "Mathematics": [
             "Number",
             "Algebra and Graphs",
             "Coordinate Geometry",
@@ -2585,9 +2622,52 @@ const chapterDatabase = {
             "Transformations and Vectors",
             "Probability",
             "Statistics"
+        ],
+
+        "Psychology": [
+            "Memory and Forgetting",
+            "Sleep and Dreams",
+            "Prosocial Behaviour",
+            "Visual Perception",
+            "Motivation and Needs",
+            "Language Development",
+            "Research Methods"
+        ],
+
+        "Hindi as a Second Language": [
+            "Reading Comprehension",
+            "Writing Skills",
+            "Listening Skills",
+            "Grammar and Vocabulary",
+            "Everyday Communication"
+        ],
+
+        "French – Foreign Language": [
+            "Everyday Activities",
+            "Personal and Social Life",
+            "The World Around Us",
+            "The World of Work",
+            "The International World",
+            "Grammar and Vocabulary"
+        ],
+
+        "First Language English (FLE)": [
+            "Reading Comprehension",
+            "Understanding Writer's Effects",
+            "Directed Writing",
+            "Composition",
+            "Vocabulary and Language Skills"
+        ],
+
+        "English as a Second Language (ESL)": [
+            "Reading",
+            "Writing",
+            "Listening",
+            "Speaking",
+            "Grammar and Vocabulary",
+            "Everyday Communication"
         ]
     },
-
 
     // ======================================
     // AS LEVEL
@@ -2700,6 +2780,63 @@ const chapterDatabase = {
             "Integration",
             "Probability",
             "Statistical Distributions"
+        ],
+
+        "Hindi Language": [
+            "Reading Comprehension",
+            "Directed Writing",
+            "Essay Writing",
+            "Translation",
+            "Grammar and Vocabulary",
+            "Language Analysis"
+        ],
+
+        "Hindi Literature": [
+            "Prose",
+            "Poetry",
+            "Literary Analysis",
+            "Themes and Characters",
+            "Language and Style",
+            "Critical Appreciation"
+        ],
+
+        "French Language": [
+            "Reading Comprehension",
+            "Essay Writing",
+            "Translation",
+            "Grammar and Vocabulary",
+            "Listening and Speaking Skills",
+            "Language Analysis"
+        ],
+
+        "Psychology": [
+            "Research Methods",
+            "Core Studies",
+            "Approaches and Perspectives",
+            "Psychological Concepts",
+            "Applications of Psychology"
+        ],
+
+        "English General Paper": [
+            "The Environment",
+            "Science and Technology",
+            "Education",
+            "Society and Culture",
+            "Politics and Governance",
+            "Economics",
+            "Media",
+            "Global Issues",
+            "Essay Writing and Argumentation"
+        ],
+
+        "English Language": [
+            "Text Analysis",
+            "Directed Writing",
+            "Writing for Different Audiences",
+            "Language and Context",
+            "Linguistic Frameworks",
+            "Language Change",
+            "Child Language Acquisition"
         ]
     },
 
@@ -2809,6 +2946,44 @@ const chapterDatabase = {
             "Complex Numbers",
             "Probability",
             "Statistical Distributions"
+        ],
+
+        "Hindi": [
+            "Reading Comprehension",
+            "Essay Writing",
+            "Translation",
+            "Language Analysis",
+            "Literary and Cultural Contexts"
+        ],
+
+        "French Language": [
+            "Reading Comprehension",
+            "Essay Writing",
+            "Translation",
+            "Grammar and Vocabulary",
+            "French Society",
+            "French Culture",
+            "Literary and Cultural Topics"
+        ],
+
+        "Psychology": [
+            "Research Methods",
+            "Psychological Approaches",
+            "Biological Psychology",
+            "Cognitive Psychology",
+            "Learning Psychology",
+            "Social Psychology",
+            "Psychological Issues and Debates"
+        ],
+
+        "English Language": [
+            "Text Analysis",
+            "Directed Writing",
+            "Writing for Different Audiences",
+            "Language and Context",
+            "Linguistic Frameworks",
+            "Language Change",
+            "Child Language Acquisition"
         ]
     }
 };
@@ -4203,14 +4378,430 @@ const chapterDatabase = {
                         "<b>EXTENDED:</b> A cumulative frequency graph can be used to estimate the median and quartiles.",
                         "<b>EXTENDED:</b> Scatter graphs show the relationship between two variables.",
                         "<b>EXTENDED:</b> Correlation can be positive, negative or absent."
-                    ]
+                                     ]
                 }
+            },
+
+            "Psychology": {
+
+            "Memory and Forgetting": {
+                "Types of Memory": [
+                    "Sensory memory briefly stores information received through the senses.",
+                    "Short-term memory holds a limited amount of information for a short period.",
+                    "Long-term memory stores information for extended periods.",
+                    "Memory can be affected by rehearsal, interference and retrieval cues."
+                ],
+                "Forgetting": [
+                    "Forgetting is the inability to retrieve previously learned information.",
+                    "Interference occurs when information learned earlier or later disrupts recall.",
+                    "Retrieval failure occurs when information is stored but cannot be accessed.",
+                    "Context and state can influence the retrieval of memories."
+                ]
+            },
+
+            "Sleep and Dreams": {
+                "Sleep": [
+                    "Sleep is a naturally recurring state involving changes in awareness and brain activity.",
+                    "The sleep cycle includes different stages, including non-REM and REM sleep.",
+                    "REM sleep is commonly associated with vivid dreaming.",
+                    "Sleep is important for physical restoration, learning and memory."
+                ],
+                "Dreams": [
+                    "Dreams are experiences that occur during sleep.",
+                    "Dreams may involve images, emotions, thoughts and remembered experiences.",
+                    "Psychologists have proposed different explanations for why people dream.",
+                    "Dream research can use self-reports and observations."
+                ]
+            },
+
+            "Prosocial Behaviour": {
+                "Helping Behaviour": [
+                    "Prosocial behaviour refers to actions intended to benefit another person.",
+                    "Altruism is helping behaviour motivated by concern for others.",
+                    "The presence of other people can influence whether an individual offers help.",
+                    "Situational factors and personal characteristics can affect helping behaviour."
+                ],
+                "Factors Affecting Helping": [
+                    "The bystander effect describes how the presence of others can reduce an individual's likelihood of helping.",
+                    "Diffusion of responsibility occurs when people share the perceived responsibility to act.",
+                    "Empathy can increase the likelihood of helping another person.",
+                    "Social norms can influence decisions to help."
+                ]
+            },
+
+            "Visual Perception": {
+                "Perception": [
+                    "Perception is the process of interpreting information received through the senses.",
+                    "Visual perception involves interpreting information received by the eyes.",
+                    "Perceptual organisation helps people make sense of visual information.",
+                    "Perception can be influenced by experience and expectations."
+                ],
+                "Visual Illusions": [
+                    "A visual illusion occurs when visual information is interpreted in a way that differs from physical reality.",
+                    "Illusions demonstrate that perception is not always a direct representation of the environment.",
+                    "Context and surrounding information can influence visual interpretation.",
+                    "Psychologists use visual illusions to investigate perceptual processes."
+                ]
+            },
+
+            "Motivation and Needs": {
+                "Motivation": [
+                    "Motivation refers to the internal and external factors that direct behaviour.",
+                    "Intrinsic motivation comes from personal interest or enjoyment.",
+                    "Extrinsic motivation is influenced by external rewards or consequences.",
+                    "Motivation can affect effort, persistence and performance."
+                ],
+                "Needs": [
+                    "Needs are requirements that influence behaviour and wellbeing.",
+                    "Psychological theories explain how different needs can influence motivation.",
+                    "Individual and environmental factors can affect a person's priorities.",
+                    "Motivation may change depending on circumstances."
+                ]
+            },
+
+            "Language Development": {
+                "Language Acquisition": [
+                    "Language development involves learning to understand and use language.",
+                    "Children develop language skills through interaction and exposure.",
+                    "Vocabulary and grammar develop over time.",
+                    "Psychologists investigate the influence of biological and environmental factors on language development."
+                ],
+                "Language and Communication": [
+                    "Communication involves exchanging information through verbal and non-verbal methods.",
+                    "Language allows people to express thoughts, feelings and ideas.",
+                    "Social interaction provides opportunities to develop communication skills.",
+                    "Psychologists study how language development changes with age and experience."
+                ]
+            },
+
+            "Research Methods": {
+                "Research Methods": [
+                    "Psychologists use scientific methods to investigate behaviour and mental processes.",
+                    "Experiments investigate relationships between variables.",
+                    "Observations involve systematically recording behaviour.",
+                    "Questionnaires and interviews collect information from participants.",
+                    "Case studies investigate individuals or small groups in detail."
+                ],
+                "Research Concepts": [
+                    "The independent variable is the variable manipulated by the researcher.",
+                    "The dependent variable is the variable measured in an experiment.",
+                    "Reliability refers to the consistency of research findings.",
+                    "Validity refers to whether a study measures what it intends to measure.",
+                    "Ethical guidelines include informed consent, confidentiality and protection from harm."
+                ]
             }
         },
 
-        "AS Level": {
+        "Hindi as a Second Language": {
 
-            "Physics": {
+            "Reading Comprehension": {
+                "Understanding Texts": [
+                    "अपठित गद्यांश को ध्यानपूर्वक पढ़कर उसके मुख्य विचार को समझना चाहिए।",
+                    "प्रश्नों के उत्तर पाठ में दी गई जानकारी के आधार पर लिखने चाहिए।",
+                    "मुख्य विचार और सहायक विवरणों में अंतर समझना आवश्यक है।",
+                    "संदर्भ के अनुसार कठिन शब्दों का अर्थ समझने का अभ्यास करें।"
+                ],
+                "Inference and Vocabulary": [
+                    "लेखक के विचार और भाव को समझकर उत्तर लिखें।",
+                    "संदर्भ के आधार पर शब्दों का अर्थ पहचानें।",
+                    "उत्तर स्पष्ट, सटीक और अपने शब्दों में लिखने का अभ्यास करें।"
+                ]
+            },
+
+            "Writing Skills": {
+                "Formal and Informal Writing": [
+                    "औपचारिक पत्र में उचित संबोधन, विषय और विनम्र भाषा का प्रयोग करें।",
+                    "अनौपचारिक पत्र में मित्रों और परिवार के साथ सहज भाषा का प्रयोग किया जा सकता है।",
+                    "लेखन में विचारों को क्रमबद्ध और स्पष्ट रूप से प्रस्तुत करें।"
+                ],
+                "Paragraph and Essay Writing": [
+                    "अनुच्छेद में एक मुख्य विचार पर ध्यान केंद्रित करें।",
+                    "निबंध में भूमिका, मुख्य भाग और निष्कर्ष शामिल करें।",
+                    "उचित उदाहरणों और संबंधित विवरणों से अपने विचार स्पष्ट करें।",
+                    "वर्तनी, व्याकरण और विराम चिह्नों की जाँच करें।"
+                ]
+            },
+
+            "Listening Skills": {
+                "Understanding Spoken Hindi": [
+                    "बोली गई हिंदी को ध्यान से सुनकर मुख्य जानकारी पहचानें।",
+                    "व्यक्ति, स्थान, समय और घटनाओं से संबंधित विवरण समझें।",
+                    "बातचीत के संदर्भ और वक्ता के उद्देश्य को पहचानने का अभ्यास करें।"
+                ]
+            },
+
+            "Grammar and Vocabulary": {
+                "Grammar": [
+                    "संज्ञा किसी व्यक्ति, स्थान, वस्तु या भाव का नाम बताती है।",
+                    "सर्वनाम संज्ञा के स्थान पर प्रयोग किया जाता है।",
+                    "विशेषण संज्ञा या सर्वनाम की विशेषता बताता है।",
+                    "क्रिया किसी कार्य या अवस्था को दर्शाती है।",
+                    "काल से कार्य के होने के समय का पता चलता है।"
+                ],
+                "Sentence Construction": [
+                    "वाक्य में शब्दों का सही क्रम और व्याकरण आवश्यक है।",
+                    "लिंग और वचन के अनुसार शब्दों का सही प्रयोग करें।",
+                    "सही विराम चिह्नों का प्रयोग अर्थ को स्पष्ट बनाता है।"
+                ]
+            },
+
+            "Everyday Communication": {
+                "Everyday Situations": [
+                    "दैनिक जीवन में अभिवादन और परिचय देना सीखें।",
+                    "रास्ता पूछने, खरीदारी करने और जानकारी प्राप्त करने से संबंधित भाषा का अभ्यास करें।",
+                    "अपनी पसंद, रुचियों और अनुभवों को स्पष्ट रूप से व्यक्त करें।"
+                ],
+                "Conversation Skills": [
+                    "बातचीत में उचित शब्दों और विनम्र भाषा का प्रयोग करें।",
+                    "दूसरे व्यक्ति की बात ध्यान से सुनें और उचित उत्तर दें।",
+                    "अपने विचारों को सरल और स्पष्ट वाक्यों में व्यक्त करें।"
+                ]
+            }
+        },
+
+        "French – Foreign Language": {
+
+            "Everyday Activities": {
+                "Daily Routine": [
+                    "Use common French verbs to describe daily routines.",
+                    "Learn vocabulary for meals, school, hobbies and free-time activities.",
+                    "Use the present tense to describe regular activities.",
+                    "Use time expressions to explain when activities take place."
+                ],
+                "Food and Drink": [
+                    "Learn vocabulary for food, drinks and meals.",
+                    "Use appropriate expressions when ordering food.",
+                    "Express likes and dislikes using aimer, préférer and détester."
+                ]
+            },
+
+            "Personal and Social Life": {
+                "Family and Relationships": [
+                    "Learn vocabulary for family members and relationships.",
+                    "Describe people using adjectives.",
+                    "Use possessive adjectives such as mon, ma, mes, ton and ta."
+                ],
+                "Health and Lifestyle": [
+                    "Describe healthy habits and everyday problems.",
+                    "Learn vocabulary for parts of the body and common illnesses.",
+                    "Use modal expressions such as devoir and pouvoir."
+                ]
+            },
+
+            "The World Around Us": {
+                "Home and Local Area": [
+                    "Describe your house, rooms and furniture.",
+                    "Learn vocabulary for places in a town and local facilities.",
+                    "Use prepositions to describe locations."
+                ],
+                "Environment and Travel": [
+                    "Learn vocabulary related to weather, transport and the environment.",
+                    "Describe places and give directions.",
+                    "Use future expressions to discuss travel plans."
+                ]
+            },
+
+            "The World of Work": {
+                "Education and Employment": [
+                    "Learn vocabulary for school subjects and educational activities.",
+                    "Describe future ambitions and career choices.",
+                    "Use the near future and simple future to discuss plans."
+                ],
+                "Workplace Communication": [
+                    "Understand common workplace vocabulary.",
+                    "Describe jobs, responsibilities and working conditions.",
+                    "Give opinions about different careers."
+                ]
+            },
+
+            "The International World": {
+                "Countries and Cultures": [
+                    "Learn the names of countries, nationalities and languages.",
+                    "Discuss cultural activities and traditions.",
+                    "Describe holidays and international experiences."
+                ],
+                "Global Issues": [
+                    "Learn vocabulary related to the environment and global issues.",
+                    "Express opinions about international topics.",
+                    "Give reasons to support an opinion using parce que and car."
+                ]
+            },
+
+            "Grammar and Vocabulary": {
+                "Verb Conjugation": [
+                    "Conjugate regular -er, -ir and -re verbs in the present tense.",
+                    "Learn common irregular verbs such as être, avoir, aller and faire.",
+                    "Use the passé composé to describe completed past events.",
+                    "Use the imperfect tense for descriptions and repeated past actions."
+                ],
+                "Sentence Structure": [
+                    "Use articles, adjectives and pronouns correctly.",
+                    "Understand masculine and feminine nouns.",
+                    "Use negative constructions such as ne...pas.",
+                    "Form questions using est-ce que, inversion and question words."
+                ]
+            }
+        },
+
+        "First Language English (FLE)": {
+
+            "Reading Comprehension": {
+                "Understanding Texts": [
+                    "Identify explicit information and key details in a passage.",
+                    "Make inferences using evidence from the text.",
+                    "Summarise the main ideas in a passage.",
+                    "Select relevant information without unnecessary repetition."
+                ],
+                "Writer's Purpose and Audience": [
+                    "Identify the purpose of a text, such as to inform, describe, explain or persuade.",
+                    "Consider the intended audience and the effect of the text.",
+                    "Support interpretations with relevant textual evidence."
+                ]
+            },
+
+            "Understanding Writer's Effects": {
+                "Language Analysis": [
+                    "Identify words and phrases that create particular effects.",
+                    "Explain how imagery and figurative language influence the reader.",
+                    "Analyse the impact of word choice and connotations.",
+                    "Explain how sentence structure contributes to meaning and tone."
+                ],
+                "Structure and Tone": [
+                    "Identify changes in tone and mood throughout a text.",
+                    "Explain how the organisation of ideas affects the reader.",
+                    "Analyse how openings and endings contribute to the overall effect."
+                ]
+            },
+
+            "Directed Writing": {
+                "Writing for a Purpose": [
+                    "Adapt language and style to suit the task and intended audience.",
+                    "Use relevant information from the given passage.",
+                    "Develop ideas clearly rather than copying large sections of the source.",
+                    "Use an appropriate format, such as a speech, letter, article or report."
+                ],
+                "Organisation and Argument": [
+                    "Present ideas in a logical sequence.",
+                    "Use paragraphs to organise different points.",
+                    "Support opinions with explanations and relevant examples.",
+                    "Use an appropriate opening and conclusion."
+                ]
+            },
+
+            "Composition": {
+                "Descriptive Writing": [
+                    "Create a clear picture using precise vocabulary and sensory details.",
+                    "Use imagery and varied sentence structures.",
+                    "Organise descriptions carefully to guide the reader."
+                ],
+                "Narrative Writing": [
+                    "Develop a clear plot with a beginning, development and ending.",
+                    "Create believable characters and settings.",
+                    "Use dialogue and description effectively.",
+                    "Maintain a consistent viewpoint and tense."
+                ]
+            },
+
+            "Vocabulary and Language Skills": {
+                "Vocabulary": [
+                    "Choose precise words to communicate ideas effectively.",
+                    "Use varied vocabulary while maintaining clarity.",
+                    "Understand how connotations influence meaning."
+                ],
+                "Accuracy": [
+                    "Use a range of sentence structures accurately.",
+                    "Maintain consistent tense and agreement.",
+                    "Check spelling, punctuation and grammar.",
+                    "Use paragraphs and linking expressions to improve cohesion."
+                ]
+            }
+        },
+
+        "English as a Second Language (ESL)": {
+
+            "Reading": {
+                "Comprehension": [
+                    "Identify the main idea and specific details in a text.",
+                    "Understand vocabulary from context.",
+                    "Identify the purpose and intended audience of a text.",
+                    "Make simple inferences using information from the passage."
+                ],
+                "Reading Techniques": [
+                    "Skim a text to understand its general meaning.",
+                    "Scan a text to locate specific information.",
+                    "Read questions carefully and select relevant evidence."
+                ]
+            },
+
+            "Writing": {
+                "Writing Skills": [
+                    "Organise ideas into clear and logical paragraphs.",
+                    "Use appropriate vocabulary and sentence structures.",
+                    "Write accurately using correct grammar and punctuation."
+                ],
+                "Functional Writing": [
+                    "Write emails, letters, reports and articles using suitable formats.",
+                    "Adapt tone and language to suit the reader.",
+                    "Include relevant details and organise information clearly."
+                ]
+            },
+
+            "Listening": {
+                "Listening Comprehension": [
+                    "Identify the main points in spoken English.",
+                    "Listen for specific information such as names, dates and places.",
+                    "Recognise opinions, attitudes and feelings.",
+                    "Use context to understand unfamiliar words."
+                ],
+                "Listening Strategies": [
+                    "Read questions before listening when permitted.",
+                    "Focus on key words and relevant details.",
+                    "Check answers against the information heard."
+                ]
+            },
+
+            "Speaking": {
+                "Spoken Communication": [
+                    "Express ideas and opinions clearly.",
+                    "Give explanations and examples to support answers.",
+                    "Ask and answer questions appropriately.",
+                    "Use suitable pronunciation, stress and intonation."
+                ],
+                "Discussion Skills": [
+                    "Take turns during a conversation.",
+                    "Agree and disagree politely.",
+                    "Develop answers with relevant details."
+                ]
+            },
+
+            "Grammar and Vocabulary": {
+                "Grammar": [
+                    "Use present, past and future tenses correctly.",
+                    "Understand subject-verb agreement.",
+                    "Use articles, prepositions and pronouns accurately.",
+                    "Construct questions and negative sentences."
+                ],
+                "Vocabulary": [
+                    "Build vocabulary related to school, work, travel and everyday life.",
+                    "Use synonyms to avoid unnecessary repetition.",
+                    "Choose words appropriate to the context."
+                ]
+            },
+
+              "Everyday Communication": {
+                "Practical English": [
+                    "Understand common signs, notices and instructions.",
+                    "Make requests and give suggestions politely.",
+                    "Describe experiences, plans and preferences.",
+                    "Communicate effectively in everyday situations."
+                ]
+            }
+        }
+    },
+
+    "AS Level": {
+
+        "Physics": {
 
             "Physical Quantities and Units": {
                 "Physical Quantities": [
@@ -5978,7 +6569,441 @@ const chapterDatabase = {
                     "Check whether the question asks for an exact value, an interval or a tail probability."
                 ]
             }
-        }
+        },
+
+   "Hindi Language": {
+    "Reading Comprehension": {
+        "Understanding Passages": [
+            "Read the passage carefully to understand its main idea and supporting details.",
+            "Identify the author's purpose, tone and intended audience.",
+            "Use evidence from the passage to support answers."
+        ],
+        "Vocabulary in Context": [
+            "Understand the meaning of unfamiliar words using surrounding sentences.",
+            "Identify synonyms, antonyms and contextual meanings."
+        ]
+    },
+    "Directed Writing": {
+        "Writing for a Purpose": [
+            "Identify the purpose, audience and format before writing.",
+            "Organise ideas into clear paragraphs.",
+            "Use appropriate formal or informal language."
+        ],
+        "Structure": [
+            "Begin with a suitable introduction.",
+            "Develop points using relevant explanations and examples.",
+            "End with a clear conclusion where appropriate."
+        ]
+    },
+    "Essay Writing": {
+        "Essay Structure": [
+            "Introduce the topic and establish your main argument.",
+            "Develop each main point in a separate paragraph.",
+            "Use examples and explanations to support arguments.",
+            "Conclude by summarising your position."
+        ],
+        "Language and Style": [
+            "Use varied vocabulary and accurate grammar.",
+            "Maintain a consistent writing style.",
+            "Use appropriate linking words."
+        ]
+    },
+    "Translation": {
+        "Translation Skills": [
+            "Translate the meaning of a sentence rather than individual words.",
+            "Maintain the original meaning and tone.",
+            "Check grammar, tense and sentence structure."
+        ]
+    },
+    "Grammar and Vocabulary": {
+        "Hindi Grammar": [
+            "Use correct संज्ञा, सर्वनाम, विशेषण and क्रिया.",
+            "Maintain correct लिंग, वचन and काल.",
+            "Use appropriate sentence structure and punctuation."
+        ],
+        "Vocabulary": [
+            "Develop vocabulary through reading and regular practice.",
+            "Choose words appropriate to the context."
+        ]
+    },
+    "Language Analysis": {
+        "Analysing Language": [
+            "Identify the writer's choice of words and expressions.",
+            "Explain how language creates meaning and tone.",
+            "Support analysis with relevant examples."
+        ]
+    }
+},
+
+"Hindi Literature": {
+    "Prose": {
+        "Understanding Prose": [
+            "Identify the central idea and important events in a prose text.",
+            "Understand the characters, setting and narrative.",
+            "Explain how the writer develops themes."
+        ]
+    },
+    "Poetry": {
+        "Poetic Devices": [
+            "Identify उपमा, रूपक, अनुप्रास and मानवीकरण.",
+            "Explain how imagery and sound devices affect meaning.",
+            "Understand the poem's central theme and mood."
+        ],
+        "Poem Analysis": [
+            "Examine the poet's choice of words.",
+            "Explain the emotions and ideas expressed in the poem."
+        ]
+    },
+    "Literary Analysis": {
+        "Critical Analysis": [
+            "Analyse the themes, characters and structure of a literary text.",
+            "Support interpretations with textual evidence.",
+            "Explain the effect of literary techniques."
+        ]
+    },
+    "Themes and Characters": {
+        "Themes": [
+            "Identify the major and minor themes in a text.",
+            "Explain how themes develop throughout the work."
+        ],
+        "Characters": [
+            "Describe important character traits.",
+            "Explain character relationships and development.",
+            "Support character analysis with examples."
+        ]
+    },
+    "Language and Style": {
+        "Literary Language": [
+            "Examine the writer's vocabulary and sentence structure.",
+            "Identify formal, informal and figurative language.",
+            "Explain how style contributes to the overall effect."
+        ]
+    },
+    "Critical Appreciation": {
+        "Evaluating Literature": [
+            "Form a clear personal interpretation of a literary text.",
+            "Evaluate the writer's techniques and effectiveness.",
+            "Support opinions with relevant evidence."
+        ]
+    }
+},
+
+"French Language": {
+    "Reading Comprehension": {
+        "Understanding Texts": [
+            "Read French passages carefully to identify their main ideas.",
+            "Identify specific information and supporting details.",
+            "Use context to understand unfamiliar vocabulary."
+        ]
+    },
+    "Essay Writing": {
+        "Essay Structure": [
+            "Plan the essay according to its topic and purpose.",
+            "Write a clear introduction, developed paragraphs and conclusion.",
+            "Use linking expressions to connect ideas."
+        ],
+        "Written Accuracy": [
+            "Check verb conjugations and agreements.",
+            "Use a suitable range of vocabulary.",
+            "Maintain accurate spelling and punctuation."
+        ]
+    },
+    "Translation": {
+        "Translation Skills": [
+            "Translate the meaning accurately rather than word for word.",
+            "Maintain correct French or English sentence structure.",
+            "Check verb tenses, agreements and vocabulary."
+        ]
+    },
+    "Grammar and Vocabulary": {
+        "French Grammar": [
+            "Use correct articles: le, la, les, un, une and des.",
+            "Understand present, past and future verb tenses.",
+            "Apply adjective agreement and correct pronouns.",
+            "Use appropriate prepositions and conjunctions."
+        ],
+        "Vocabulary Development": [
+            "Build vocabulary around common themes.",
+            "Learn synonyms and expressions in context."
+        ]
+    },
+    "Listening and Speaking Skills": {
+        "Listening": [
+            "Identify the main idea and specific details in spoken French.",
+            "Recognise familiar vocabulary and expressions.",
+            "Use context to understand unfamiliar speech."
+        ],
+        "Speaking": [
+            "Speak clearly with accurate pronunciation.",
+            "Express opinions and justify them with reasons.",
+            "Respond appropriately to questions."
+        ]
+    },
+    "Language Analysis": {
+        "Analysing Language": [
+            "Identify the writer's tone, purpose and intended audience.",
+            "Examine vocabulary and expressions.",
+            "Explain how language choices communicate ideas."
+        ]
+    }
+},
+
+"Psychology": {
+    "Research Methods": {
+        "Research Designs": [
+            "Experiments investigate relationships between variables.",
+            "Independent variables are manipulated or compared.",
+            "Dependent variables are measured.",
+            "Correlations identify relationships between variables but do not establish causation."
+        ],
+        "Sampling Methods": [
+            "Random sampling gives members of a population an equal chance of selection.",
+            "Opportunity sampling uses participants who are readily available.",
+            "Volunteer sampling uses people who choose to participate."
+        ],
+        "Ethics": [
+            "Psychological research should obtain informed consent.",
+            "Participants should have the right to withdraw.",
+            "Researchers should protect confidentiality and avoid harm."
+        ],
+        "Data and Evaluation": [
+            "Quantitative data is numerical.",
+            "Qualitative data is descriptive.",
+            "Reliability concerns consistency of results.",
+            "Validity concerns whether a study measures what it intends to measure."
+        ]
+    },
+    "Core Studies": {
+        "Understanding Core Studies": [
+            "Learn the aim, procedure, findings and conclusions of each prescribed study.",
+            "Identify the research method used.",
+            "Understand the strengths and limitations of each study.",
+            "Compare studies using their methods and findings."
+        ]
+    },
+    "Approaches and Perspectives": {
+        "Psychological Approaches": [
+            "The behaviourist approach focuses on observable behaviour and learning.",
+            "The cognitive approach studies mental processes.",
+            "The biological approach examines the influence of the brain, nervous system and genetics.",
+            "The social approach considers how people are influenced by others."
+        ],
+        "Comparing Approaches": [
+            "Different approaches explain behaviour using different assumptions.",
+            "Evaluate approaches using evidence, strengths and limitations."
+        ]
+    },
+    "Psychological Concepts": {
+        "Basic Concepts": [
+            "Psychology is the scientific study of behaviour and mental processes.",
+            "Behaviour can be influenced by biological, cognitive and social factors.",
+            "Psychological explanations should be supported by research evidence."
+        ],
+        "Individual Differences": [
+            "Individuals may respond differently to the same situation.",
+            "Behaviour can be influenced by experience, environment and individual characteristics."
+        ]
+    },
+    "Applications of Psychology": {
+        "Practical Applications": [
+            "Psychological research can be applied to education, health and workplaces.",
+            "Applications should be evaluated using supporting evidence.",
+            "Consider ethical issues when applying psychological findings."
+        ]
+    }
+},
+
+"English General Paper": {
+    "The Environment": {
+        "Environmental Issues": [
+            "Climate change is a long-term change in global or regional climate patterns.",
+            "Deforestation reduces biodiversity and contributes to habitat loss.",
+            "Pollution affects ecosystems and human health."
+        ],
+        "Environmental Solutions": [
+            "Renewable energy can reduce dependence on fossil fuels.",
+            "Conservation protects natural habitats and biodiversity.",
+            "Sustainable development balances environmental, social and economic needs."
+        ]
+    },
+    "Science and Technology": {
+        "Scientific Developments": [
+            "Scientific research improves understanding of the natural world.",
+            "Technology can improve communication, healthcare and productivity.",
+            "New technologies may also create ethical and social challenges."
+        ],
+        "Technology and Society": [
+            "Artificial intelligence can automate tasks and support decision-making.",
+            "Digital privacy and cybersecurity are important concerns.",
+            "Technological access is not equally available to everyone."
+        ]
+    },
+    "Education": {
+        "Education Systems": [
+            "Education develops knowledge, skills and critical thinking.",
+            "Access to quality education can improve social mobility.",
+            "Educational inequality can result from differences in resources and opportunities."
+        ],
+        "Education and Society": [
+            "Education can contribute to economic development.",
+            "Vocational education provides practical skills for employment.",
+            "Lifelong learning helps people adapt to changing workplaces."
+        ]
+    },
+    "Society and Culture": {
+        "Social Issues": [
+            "Poverty and inequality affect opportunities and quality of life.",
+            "Urbanisation changes population distribution and lifestyles.",
+            "Cultural diversity contributes to different traditions and perspectives."
+        ],
+        "Social Change": [
+            "Globalisation increases interaction between cultures.",
+            "Social movements can influence laws and public attitudes."
+        ]
+    },
+    "Politics and Governance": {
+        "Political Systems": [
+            "Governments create policies and provide public services.",
+            "Democracy involves public participation in political decision-making.",
+            "Good governance requires accountability and transparency."
+        ],
+        "Rights and Responsibilities": [
+            "Citizens have rights and responsibilities within society.",
+            "The rule of law means everyone is subject to the law."
+        ]
+    },
+    "Economics": {
+        "Economic Concepts": [
+            "Scarcity occurs because resources are limited while human wants are unlimited.",
+            "Inflation is a sustained increase in the general price level.",
+            "Unemployment occurs when people willing and able to work cannot find jobs."
+        ],
+        "Economic Development": [
+            "Economic growth refers to an increase in real national output.",
+            "Development includes improvements in living standards and welfare.",
+            "Governments use fiscal and monetary policies to influence economic activity."
+        ]
+    },
+    "Media": {
+        "Media and Communication": [
+            "Traditional media includes newspapers, radio and television.",
+            "Digital media allows rapid communication and information sharing.",
+            "Media can influence public opinion and attitudes."
+        ],
+        "Media Literacy": [
+            "Evaluate the reliability and credibility of information sources.",
+            "Recognise bias, misinformation and misleading content.",
+            "Distinguish facts from opinions."
+        ]
+    },
+    "Global Issues": {
+        "International Challenges": [
+            "Global issues include climate change, conflict, poverty and disease.",
+            "International organisations encourage cooperation between countries.",
+            "Global challenges often require coordinated solutions."
+        ]
+    },
+    "Essay Writing and Argumentation": {
+        "Essay Structure": [
+            "Begin with an introduction that establishes the topic and argument.",
+            "Develop each argument in a separate paragraph.",
+            "Use relevant examples and evidence.",
+            "Conclude by answering the question directly."
+        ],
+        "Critical Thinking": [
+            "Consider different viewpoints before reaching a conclusion.",
+            "Distinguish between strong evidence and unsupported claims.",
+            "Evaluate arguments by considering their strengths and limitations."
+        ]
+    }
+},
+
+"English Language": {
+    "Text Analysis": {
+        "Reading and Analysis": [
+            "Identify the purpose, audience and context of a text.",
+            "Analyse vocabulary, imagery and sentence structure.",
+            "Explain how language choices create particular effects."
+        ],
+        "Writer's Methods": [
+            "Identify tone, register and point of view.",
+            "Use short quotations as evidence.",
+            "Explain the effect of specific language choices."
+        ]
+    },
+    "Directed Writing": {
+        "Purpose and Audience": [
+            "Identify the purpose and intended audience of the task.",
+            "Adapt vocabulary, tone and register to the situation.",
+            "Include relevant information from the given material."
+        ],
+        "Structure": [
+            "Organise ideas logically into paragraphs.",
+            "Use an appropriate format for the task.",
+            "Maintain a consistent voice and style."
+        ]
+    },
+    "Writing for Different Audiences": {
+        "Audience and Register": [
+            "Formal writing uses precise vocabulary and avoids unnecessary slang.",
+            "Informal writing may use a more conversational tone.",
+            "Adapt language and content to the intended audience."
+        ],
+        "Writing Forms": [
+            "Different forms include articles, speeches, letters and reports.",
+            "Each form has its own conventions and structure."
+        ]
+    },
+    "Language and Context": {
+        "Language Variation": [
+            "Language changes according to audience, purpose and situation.",
+            "Register refers to the level of formality used.",
+            "Context influences vocabulary, tone and style."
+        ],
+        "Language and Identity": [
+            "Language can communicate identity and social relationships.",
+            "Regional and social variations influence language use."
+        ]
+    },
+    "Linguistic Frameworks": {
+        "Language Levels": [
+            "Lexis refers to vocabulary and word choice.",
+            "Grammar examines how words and sentences are structured.",
+            "Semantics studies meaning.",
+            "Pragmatics examines meaning in context.",
+            "Phonology studies speech sounds and sound patterns."
+        ],
+        "Analysing Language": [
+            "Identify relevant linguistic features in a text.",
+            "Use appropriate terminology when analysing language.",
+            "Explain how linguistic choices create meaning and effects."
+        ]
+    },
+    "Language Change": {
+        "Historical Change": [
+            "Language changes over time through social and cultural influences.",
+            "New words enter languages through technology and cultural contact.",
+            "Meanings and pronunciation can change over generations."
+        ],
+        "Language and Technology": [
+            "Digital communication introduces new vocabulary and expressions.",
+            "Social media influences informal language use."
+        ]
+    },
+    "Child Language Acquisition": {
+        "Language Development": [
+            "Children develop language through interaction and exposure.",
+            "Early language development includes babbling and early words.",
+            "Vocabulary and grammatical complexity generally increase with age."
+        ],
+        "Theories of Acquisition": [
+            "Behaviourist explanations emphasise imitation and reinforcement.",
+            "Nativist explanations emphasise an innate capacity for language.",
+            "Interactionist explanations emphasise social interaction and cognitive development."
+        ]
+    }
+}
+
     },
 
 "A Level": {
@@ -7465,11 +8490,290 @@ const chapterDatabase = {
                 "A p-value is compared with the significance level to decide whether to reject the null hypothesis."
             ]
         }
+    },
+
+"Hindi": {
+    "Reading Comprehension": {
+        "Understanding Texts": [
+            "Read passages carefully to identify the central idea and supporting details.",
+            "Identify the author's purpose, tone and intended audience.",
+            "Use evidence from the passage to support answers.",
+            "Understand unfamiliar vocabulary through context."
+        ]
+    },
+    "Essay Writing": {
+        "Essay Structure": [
+            "Begin with an introduction that introduces the topic.",
+            "Develop each main argument in a separate paragraph.",
+            "Support arguments with relevant examples.",
+            "Conclude by summarising the main points."
+        ],
+        "Writing Skills": [
+            "Use accurate grammar and varied vocabulary.",
+            "Maintain logical connections between paragraphs.",
+            "Adapt the writing style to the essay topic."
+        ]
+    },
+    "Translation": {
+        "Translation Skills": [
+            "Translate meaning accurately rather than translating word for word.",
+            "Maintain the original meaning and tone.",
+            "Check grammar, vocabulary and sentence structure."
+        ]
+    },
+    "Language Analysis": {
+        "Analysing Language": [
+            "Identify the writer's choice of words and expressions.",
+            "Explain how language creates meaning and tone.",
+            "Support analysis with relevant examples."
+        ]
+    },
+    "Literary and Cultural Contexts": {
+        "Literature and Society": [
+            "Understand how historical and cultural contexts influence literature.",
+            "Identify important themes and social issues in literary works.",
+            "Explain how writers reflect cultural values and experiences."
+        ]
     }
+},
+
+"French Language": {
+    "Reading Comprehension": {
+        "Understanding Texts": [
+            "Identify the main ideas and specific information in French texts.",
+            "Use context to understand unfamiliar vocabulary.",
+            "Recognise the writer's purpose, tone and viewpoint."
+        ]
+    },
+    "Essay Writing": {
+        "Essay Structure": [
+            "Plan ideas before beginning the essay.",
+            "Use an introduction, developed paragraphs and a conclusion.",
+            "Support arguments with relevant examples.",
+            "Use linking expressions to connect ideas."
+        ],
+        "Accuracy": [
+            "Check verb conjugations and agreements.",
+            "Use appropriate vocabulary and sentence structures.",
+            "Maintain accurate spelling and punctuation."
+        ]
+    },
+    "Translation": {
+        "Translation Skills": [
+            "Translate the meaning accurately rather than word for word.",
+            "Maintain correct sentence structure.",
+            "Check verb tenses, agreements and vocabulary."
+        ]
+    },
+    "Grammar and Vocabulary": {
+        "French Grammar": [
+            "Use articles, pronouns and prepositions correctly.",
+            "Understand present, past and future tenses.",
+            "Apply adjective agreement and correct verb conjugations.",
+            "Use appropriate conjunctions and sentence structures."
+        ],
+        "Vocabulary": [
+            "Develop vocabulary related to everyday and academic themes.",
+            "Use synonyms and expressions appropriately."
+        ]
+    },
+    "French Society": {
+        "Social Issues": [
+            "Explore important social issues in French-speaking communities.",
+            "Consider education, employment and changing family structures.",
+            "Discuss social challenges using relevant examples."
+        ]
+    },
+    "French Culture": {
+        "Cultural Topics": [
+            "Explore traditions, customs and cultural practices.",
+            "Understand the importance of French-speaking cultural heritage.",
+            "Consider how culture influences everyday life."
+        ]
+    },
+    "Literary and Cultural Topics": {
+        "Literature and Culture": [
+            "Identify important themes in literary and cultural texts.",
+            "Analyse how writers communicate ideas and viewpoints.",
+            "Relate texts to their historical and cultural contexts."
+        ]
+    }
+},
+
+"Psychology": {
+    "Research Methods": {
+        "Research Designs": [
+            "Experiments investigate relationships between variables.",
+            "Independent variables are manipulated or compared.",
+            "Dependent variables are measured.",
+            "Correlations identify relationships but do not establish causation."
+        ],
+        "Sampling Methods": [
+            "Random sampling gives members of a population an equal chance of selection.",
+            "Opportunity sampling uses readily available participants.",
+            "Volunteer sampling uses participants who choose to take part."
+        ],
+        "Ethics and Evaluation": [
+            "Research should obtain informed consent.",
+            "Participants should have the right to withdraw.",
+            "Reliability concerns consistency of results.",
+            "Validity concerns whether a study measures what it intends to measure."
+        ]
+    },
+    "Psychological Approaches": {
+        "Major Approaches": [
+            "The behaviourist approach focuses on observable behaviour and learning.",
+            "The cognitive approach studies mental processes.",
+            "The biological approach examines the brain, nervous system and genetics.",
+            "The social approach considers the influence of other people and groups."
+        ],
+        "Evaluation": [
+            "Compare approaches using their assumptions and explanations.",
+            "Evaluate strengths and limitations using research evidence."
+        ]
+    },
+    "Biological Psychology": {
+        "Biological Influences": [
+            "The brain and nervous system are involved in behaviour.",
+            "Neurotransmitters transmit signals between neurons.",
+            "Hormones can influence behaviour and physiological processes.",
+            "Genetic factors may contribute to individual differences."
+        ]
+    },
+    "Cognitive Psychology": {
+        "Mental Processes": [
+            "Cognitive psychology investigates processes such as memory, attention and perception.",
+            "Memory involves encoding, storage and retrieval.",
+            "Attention helps individuals select and process information."
+        ]
+    },
+    "Learning Psychology": {
+        "Learning Theories": [
+            "Classical conditioning involves learning through association.",
+            "Operant conditioning involves learning through consequences.",
+            "Observational learning occurs by watching and imitating others."
+        ],
+        "Reinforcement": [
+            "Positive reinforcement introduces a desirable consequence.",
+            "Negative reinforcement removes an unpleasant stimulus.",
+            "Punishment aims to reduce the likelihood of a behaviour."
+        ]
+    },
+    "Social Psychology": {
+        "Social Influence": [
+            "Conformity involves changing behaviour or beliefs to match a group.",
+            "Obedience involves following instructions from an authority figure.",
+            "Group behaviour can influence individual decisions."
+        ],
+        "Social Behaviour": [
+            "Social identity can influence how people perceive themselves and others.",
+            "Stereotypes are generalised beliefs about groups.",
+            "Prejudice involves negative attitudes towards individuals based on group membership."
+        ]
+    },
+    "Psychological Issues and Debates": {
+        "Nature and Nurture": [
+            "The nature perspective emphasises biological and genetic influences.",
+            "The nurture perspective emphasises environmental and experiential influences.",
+            "Many behaviours result from interactions between nature and nurture."
+        ],
+        "Other Debates": [
+            "Free will considers whether people control their own behaviour.",
+            "Determinism suggests behaviour is influenced by factors beyond conscious control.",
+            "Reductionism explains complex behaviour through simpler components.",
+            "Holism considers the whole person and multiple influences."
+        ]
+    }
+},
+
+"English Language": {
+    "Text Analysis": {
+        "Reading and Analysis": [
+            "Identify the purpose, audience and context of a text.",
+            "Analyse vocabulary, imagery and sentence structure.",
+            "Explain how language choices create particular effects."
+        ],
+        "Writer's Methods": [
+            "Identify tone, register and point of view.",
+            "Use relevant textual evidence to support analysis.",
+            "Explain the effects of specific language choices."
+        ]
+    },
+    "Directed Writing": {
+        "Purpose and Audience": [
+            "Identify the purpose and intended audience of the task.",
+            "Adapt vocabulary, tone and register to the situation.",
+            "Include relevant information from the source material."
+        ],
+        "Structure": [
+            "Organise ideas logically into paragraphs.",
+            "Use an appropriate format for the task.",
+            "Maintain a consistent voice and style."
+        ]
+    },
+    "Writing for Different Audiences": {
+        "Audience and Register": [
+            "Formal writing uses precise vocabulary and appropriate sentence structures.",
+            "Informal writing may use a conversational tone.",
+            "Adapt language and content to the intended audience."
+        ],
+        "Writing Forms": [
+            "Different forms include articles, speeches, letters and reports.",
+            "Each form has its own conventions and structure."
+        ]
+    },
+    "Language and Context": {
+        "Language Variation": [
+            "Language varies according to audience, purpose and situation.",
+            "Register refers to the level of formality used.",
+            "Context influences vocabulary, tone and style."
+        ],
+        "Language and Identity": [
+            "Language can communicate identity and social relationships.",
+            "Regional and social variations influence language use."
+        ]
+    },
+    "Linguistic Frameworks": {
+        "Language Levels": [
+            "Lexis refers to vocabulary and word choice.",
+            "Grammar examines how words and sentences are structured.",
+            "Semantics studies meaning.",
+            "Pragmatics examines meaning in context.",
+            "Phonology studies speech sounds and sound patterns."
+        ],
+        "Language Analysis": [
+            "Identify relevant linguistic features in a text.",
+            "Use appropriate linguistic terminology.",
+            "Explain how linguistic choices create meaning and effects."
+        ]
+    },
+    "Language Change": {
+        "Historical Change": [
+            "Language changes over time through social and cultural influences.",
+            "New words enter languages through technology and cultural contact.",
+            "Word meanings and pronunciation can change over generations."
+        ],
+        "Language and Technology": [
+            "Digital communication introduces new vocabulary and expressions.",
+            "Social media influences informal language use."
+        ]
+    },
+    "Child Language Acquisition": {
+        "Language Development": [
+            "Children develop language through interaction and exposure.",
+            "Early language development includes babbling and first words.",
+            "Vocabulary and grammatical complexity generally increase with age."
+        ],
+        "Theories of Acquisition": [
+            "Behaviourist explanations emphasise imitation and reinforcement.",
+            "Nativist explanations emphasise an innate capacity for language.",
+            "Interactionist explanations emphasise social interaction and cognitive development."
+        ]
+    }
+}
 
 }
-};
-
+            }
 
 function showStudySection(section) {
     const content = document.getElementById("study-content");
@@ -7479,30 +8783,17 @@ function showStudySection(section) {
 
 
 if (section === "topical") {
+
     const params = new URLSearchParams(window.location.search);
     const subjectName = params.get("subject") || "Physics";
     const grade = localStorage.getItem("studentGrade") || "IGCSE";
-
-   if (
-    grade !== "A Level" &&
-    grade !== "AS Level" &&
-    grade !== "IGCSE"
-) {
-        content.innerHTML = `
-            <h2>📝 ${subjectName} Topical Questions</h2>
-            <p class="muted">
-                Topical questions are currently being prepared for this level.
-            </p>
-        `;
-        return;
-    }
 
     const chapters = chapterDatabase[grade]?.[subjectName] || [];
 
     if (chapters.length === 0) {
         content.innerHTML = `
             <h2>📝 ${subjectName} Topical Questions</h2>
-            <p class="muted">No chapters available yet.</p>
+            <p class="muted">Chapters are being prepared for this subject.</p>
         `;
         return;
     }
@@ -7517,6 +8808,7 @@ if (section === "topical") {
             ${chapters.map((chapter, index) => `
                 <div class="chapter-item">
                     <h3>${index + 1}. ${chapter}</h3>
+
                     <button class="main-button"
                         onclick="window.location.href='topical-questions.html?subject=' + encodeURIComponent('${subjectName}') + '&chapter=' + encodeURIComponent('${chapter}') + '&grade=' + encodeURIComponent('${grade}')">
                         Open Questions
@@ -7529,7 +8821,6 @@ if (section === "topical") {
     content.scrollIntoView({ behavior: "smooth" });
     return;
 }
-
 
 
 if (section === "flashcards") {
@@ -7769,45 +9060,66 @@ if (section !== "notes") {
     content.scrollIntoView({ behavior: "smooth" });
     return;
 }
-    const params = new URLSearchParams(window.location.search);
-    const subjectName = params.get("subject") || "Physics";
-    const grade = localStorage.getItem("studentGrade") || "IGCSE";
 
-const chapters =
-    chapterDatabase[grade]?.[subjectName] ||
-    ["Chapter 1", "Chapter 2", "Chapter 3"];
-    ;
+const params = new URLSearchParams(window.location.search);
+const subjectName = params.get("subject") || "Physics";
+const grade = localStorage.getItem("studentGrade") || "IGCSE";
 
-    const saved = JSON.parse(localStorage.getItem("completedChapters") || "{}");
-    const completed = saved[subjectName] || [];
+const chapters = chapterDatabase[grade]?.[subjectName] || [];
 
+if (chapters.length === 0) {
     content.innerHTML = `
         <h2>📖 ${subjectName} Notes</h2>
-        <p class="muted">Select a chapter to open its notes.</p>
-        <div class="chapter-list">
-            ${chapters.map((chapter, index) => `
-                <div class="chapter-item">
-                    <h3>${index + 1}. ${chapter}</h3>
-                    <p class="muted">${completed.includes(chapter) ? "✅ Completed" : "Not completed yet"}</p>
-                    <button class="main-button" onclick="openChapter('${chapter.replace(/'/g, "\\'")}')">
-                        Open Chapter
-                    </button>
-                    <button class="main-button" onclick="toggleChapter('${chapter.replace(/'/g, "\\'")}')">
-                        ${completed.includes(chapter) ? "Mark Incomplete" : "Mark Completed"}
-                    </button>
-                </div>
-            `).join("")}
-        </div>
+        <p class="muted">
+            Notes for this subject are being prepared.
+        </p>
     `;
-
-    content.scrollIntoView({ behavior: "smooth" });
+    return;
 }
+
+const saved = JSON.parse(
+    localStorage.getItem("completedChapters") || "{}"
+);
+
+const completed = saved[subjectName] || [];
+
+content.innerHTML = `
+    <h2>📖 ${subjectName} Notes</h2>
+    <p class="muted">Select a chapter to open its notes.</p>
+
+    <div class="chapter-list">
+        ${chapters.map((chapter, index) => `
+            <div class="chapter-item">
+                <h3>${index + 1}. ${chapter}</h3>
+
+                <p class="muted">
+                    ${completed.includes(chapter) ? "✅ Completed" : "Not completed yet"}
+                </p>
+
+                <button class="main-button"
+                    onclick="openChapter('${chapter.replace(/'/g, "\\'")}')">
+                    Open Chapter
+                </button>
+
+                <button class="main-button"
+                    onclick="toggleChapter('${chapter.replace(/'/g, "\\'")}')">
+                    ${completed.includes(chapter) ? "Mark Incomplete" : "Mark Completed"}
+                </button>
+            </div>
+        `).join("")}
+    </div>
+`;
+
+content.scrollIntoView({ behavior: "smooth" });
+}
+
 function closeQuiz() {
     window.currentQuiz = [];
     window.location.href = "index.html";
 }
 
 function openChapter(chapter) {
+
     const params = new URLSearchParams(window.location.search);
 
     const subjectName = params.get("subject") || "Physics";
@@ -7816,15 +9128,26 @@ function openChapter(chapter) {
     let tier = "Standard";
 
     if (grade === "IGCSE") {
-        const selectedSubjects = JSON.parse(
-            localStorage.getItem("studentSubjects") || "[]"
+
+        let selectedSubjects = [];
+
+        try {
+            selectedSubjects = JSON.parse(
+                localStorage.getItem("studentSubjects") || "[]"
+            );
+        } catch (error) {
+            selectedSubjects = [];
+        }
+
+        const selectedSubject = selectedSubjects.find(subject =>
+            typeof subject === "string"
+                ? subject === subjectName
+                : subject.name === subjectName
         );
 
-        const selectedSubject = selectedSubjects.find(
-            subject => subject.name === subjectName
-        );
-
-        tier = selectedSubject?.tier || "Core";
+        tier = typeof selectedSubject === "object"
+            ? selectedSubject?.tier || "Core"
+            : "Core";
     }
 
     const notesParams = new URLSearchParams({
@@ -7836,7 +9159,6 @@ function openChapter(chapter) {
 
     window.location.href = `notes.html?${notesParams.toString()}`;
 }
-
 // Topical chapter display is defined once below, after the study-page helpers.
 
 function revealFlashcard(index) {
@@ -13514,6 +14836,1657 @@ if (announcementText && previousAnnouncement && nextAnnouncement) {
 }
 
 
+// ==========================================
+// NEW IGCSE TOPICAL QUESTIONS
+// ==========================================
+
+const newIGCSETopicalQuestions = {
+    "Psychology": {
+        "Memory and Forgetting": [{
+            question: "Explain the difference between short-term memory and long-term memory. [4]",
+            marks: 4,
+            markScheme: [
+                "Short-term memory stores information for a brief period.",
+                "Short-term memory has limited capacity.",
+                "Long-term memory stores information over a longer period.",
+                "Long-term memory has a much greater capacity."
+            ]
+        }],
+        "Sleep and Dreams": [{
+            question: "Describe two functions of sleep. [4]",
+            marks: 4,
+            markScheme: [
+                "Sleep allows the body to rest and recover.",
+                "Sleep supports memory consolidation and learning.",
+                "Sleep contributes to physical restoration.",
+                "Any two functions explained."
+            ]
+        }],
+        "Prosocial Behaviour": [{
+            question: "Explain two factors that may influence prosocial behaviour. [4]",
+            marks: 4,
+            markScheme: [
+                "Empathy can increase the likelihood of helping.",
+                "Situational factors can influence whether someone offers help.",
+                "Social norms can encourage helping behaviour.",
+                "Any two factors explained."
+            ]
+        }],
+        "Visual Perception": [{
+            question: "Explain the difference between bottom-up and top-down processing. [4]",
+            marks: 4,
+            markScheme: [
+                "Bottom-up processing begins with sensory information.",
+                "Information is processed from basic features.",
+                "Top-down processing uses prior knowledge and expectations.",
+                "Expectations influence interpretation of visual information."
+            ]
+        }],
+        "Motivation and Needs": [{
+            question: "Explain how intrinsic and extrinsic motivation differ. [4]",
+            marks: 4,
+            markScheme: [
+                "Intrinsic motivation comes from personal interest or enjoyment.",
+                "The activity itself provides satisfaction.",
+                "Extrinsic motivation comes from external rewards or consequences.",
+                "Examples of rewards include grades or prizes."
+            ]
+        }],
+        "Language Development": [{
+            question: "Describe two factors that influence language development in children. [4]",
+            marks: 4,
+            markScheme: [
+                "Interaction with caregivers provides language exposure.",
+                "Social interaction supports communication development.",
+                "Cognitive development supports language learning.",
+                "Any two factors explained."
+            ]
+        }],
+        "Research Methods": [{
+            question: "Explain the difference between an experiment and an observation. [4]",
+            marks: 4,
+            markScheme: [
+                "An experiment involves manipulating an independent variable.",
+                "An experiment measures its effect on a dependent variable.",
+                "An observation involves systematically watching behaviour.",
+                "An observation does not necessarily involve manipulating variables."
+            ]
+        }]
+    },
+
+    "Hindi as a Second Language": {
+        "Reading Comprehension": [{
+            question: "Read a Hindi passage about school life. Identify its main idea and explain two supporting details from the passage. [4]",
+            marks: 4,
+            markScheme: [
+                "Correctly identifies the main idea.",
+                "Identifies a relevant supporting detail.",
+                "Identifies a second relevant supporting detail.",
+                "Explanations are accurate and based on the passage."
+            ]
+        }],
+        "Writing Skills": [{
+            question: "Write a Hindi email to a friend describing your recent school trip. Include where you went, what you did and your opinion. [6]",
+            marks: 6,
+            markScheme: [
+                "Appropriate email format and greeting.",
+                "Relevant description of the destination.",
+                "Description of activities.",
+                "Personal opinions and feelings.",
+                "Appropriate vocabulary and grammar.",
+                "Clear organisation and accurate Hindi."
+            ]
+        }],
+        "Listening Skills": [{
+            question: "After listening to a Hindi conversation about daily routines, identify four details about the speakers' activities. [4]",
+            marks: 4,
+            markScheme: [
+                "One correct detail about a daily activity.",
+                "Second correct detail.",
+                "Third correct detail.",
+                "Fourth correct detail."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Correct the grammatical errors in four Hindi sentences involving verb agreement, tense and postpositions. [4]",
+            marks: 4,
+            markScheme: [
+                "Correct verb agreement.",
+                "Correct tense.",
+                "Correct postposition.",
+                "Correct sentence construction."
+            ]
+        }],
+        "Everyday Communication": [{
+            question: "Write a short Hindi dialogue between a customer and a shopkeeper buying school supplies. [6]",
+            marks: 6,
+            markScheme: [
+                "Appropriate greeting.",
+                "Clear request for items.",
+                "Relevant questions about prices.",
+                "Appropriate responses.",
+                "Suitable everyday vocabulary.",
+                "Grammatically clear dialogue."
+            ]
+        }]
+    },
+
+    "French – Foreign Language": {
+        "Everyday Activities": [{
+            question: "Write a paragraph in French describing your typical weekday and weekend activities. [6]",
+            marks: 6,
+            markScheme: [
+                "Describes weekday activities.",
+                "Describes weekend activities.",
+                "Uses appropriate present-tense verbs.",
+                "Uses time expressions.",
+                "Uses relevant vocabulary.",
+                "Writing is clear and grammatically accurate."
+            ]
+        }],
+        "Personal and Social Life": [{
+            question: "Describe your family and explain what you enjoy doing with your friends in French. [6]",
+            marks: 6,
+            markScheme: [
+                "Relevant description of family.",
+                "Information about friends.",
+                "Activities described.",
+                "Appropriate adjectives.",
+                "Suitable vocabulary.",
+                "Accurate sentence construction."
+            ]
+        }],
+        "The World Around Us": [{
+            question: "Describe an environmental problem in your local area and suggest two solutions in French. [6]",
+            marks: 6,
+            markScheme: [
+                "Identifies an environmental problem.",
+                "Describes its effects.",
+                "Suggests a relevant solution.",
+                "Suggests a second solution.",
+                "Uses appropriate environmental vocabulary.",
+                "Communicates ideas clearly in French."
+            ]
+        }],
+        "The World of Work": [{
+            question: "Write about a job you would like to do in the future and explain why. [6]",
+            marks: 6,
+            markScheme: [
+                "Identifies a future career.",
+                "Describes the job.",
+                "Explains personal reasons.",
+                "Mentions relevant qualifications or skills.",
+                "Uses appropriate future-tense structures.",
+                "Writing is clear."
+            ]
+        }],
+        "The International World": [{
+            question: "Describe a country you would like to visit and explain what you would do there. [6]",
+            marks: 6,
+            markScheme: [
+                "Identifies a country.",
+                "Describes its attractions.",
+                "Mentions activities.",
+                "Explains reasons for visiting.",
+                "Uses appropriate travel vocabulary.",
+                "Communicates clearly."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Rewrite four French sentences using the correct articles, adjective agreements, verb conjugations and prepositions. [4]",
+            marks: 4,
+            markScheme: [
+                "Correct article usage.",
+                "Correct adjective agreement.",
+                "Correct verb conjugation.",
+                "Correct preposition usage."
+            ]
+        }]
+    },
+
+    "First Language English (FLE)": {
+        "Reading Comprehension": [{
+            question: "Read an unseen passage and explain four details that reveal the writer's attitude towards the main subject. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies a relevant detail.",
+                "Explains its meaning.",
+                "Identifies a second relevant detail.",
+                "Explains its significance.",
+                "Identifies a third relevant detail.",
+                "Explains its significance.",
+                "Identifies a fourth relevant detail.",
+                "Supports interpretations with evidence."
+            ]
+        }],
+        "Understanding Writer's Effects": [{
+            question: "Explain how a writer uses imagery and language to create an atmosphere of suspense in an unseen passage. [6]",
+            marks: 6,
+            markScheme: [
+                "Identifies relevant language choices.",
+                "Uses appropriate textual evidence.",
+                "Explains the meaning of selected words.",
+                "Analyses imagery or figurative language.",
+                "Explains the effect on the reader.",
+                "Develops a clear interpretation."
+            ]
+        }],
+        "Directed Writing": [{
+            question: "Write a formal letter responding to a proposal to introduce longer school hours. Present your views and support them with evidence. [12]",
+            marks: 12,
+            markScheme: [
+                "Appropriate formal format.",
+                "Clear introduction.",
+                "Relevant argument supporting a position.",
+                "Developed explanation of an argument.",
+                "Relevant counterargument.",
+                "Logical organisation.",
+                "Appropriate register.",
+                "Persuasive language.",
+                "Relevant supporting examples.",
+                "Clear conclusion.",
+                "Accurate vocabulary.",
+                "Accurate grammar and punctuation."
+            ]
+        }],
+        "Composition": [{
+            question: "Write a descriptive composition entitled 'The Unexpected Arrival'. [15]",
+            marks: 15,
+            markScheme: [
+                "Engaging opening.",
+                "Clear descriptive focus.",
+                "Effective sensory details.",
+                "Appropriate imagery.",
+                "Varied vocabulary.",
+                "Effective sentence structures.",
+                "Coherent organisation.",
+                "Consistent tone.",
+                "Effective paragraphing.",
+                "Controlled pacing.",
+                "Strong development of ideas.",
+                "Accurate grammar.",
+                "Accurate punctuation.",
+                "Appropriate ending.",
+                "Overall effectiveness."
+            ]
+        }],
+        "Vocabulary and Language Skills": [{
+            question: "Rewrite four sentences to improve precision, vary sentence structures and correct grammatical errors. [4]",
+            marks: 4,
+            markScheme: [
+                "Improves vocabulary precision.",
+                "Uses an effective sentence variation.",
+                "Corrects grammatical errors.",
+                "Maintains the original meaning."
+            ]
+        }]
+    },
+
+    "English as a Second Language (ESL)": {
+        "Reading": [{
+            question: "Read an unseen passage and identify four facts about the topic using information from the text. [4]",
+            marks: 4,
+            markScheme: [
+                "First accurate fact.",
+                "Second accurate fact.",
+                "Third accurate fact.",
+                "Fourth accurate fact."
+            ]
+        }],
+        "Writing": [{
+            question: "Write an article for your school magazine about the benefits of learning a new language. [8]",
+            marks: 8,
+            markScheme: [
+                "Appropriate article format.",
+                "Clear introduction.",
+                "First relevant benefit.",
+                "Explanation of the benefit.",
+                "Second relevant benefit.",
+                "Supporting examples.",
+                "Appropriate vocabulary and organisation.",
+                "Accurate grammar."
+            ]
+        }],
+        "Listening": [{
+            question: "After listening to a conversation about a school event, identify four relevant details. [4]",
+            marks: 4,
+            markScheme: [
+                "First correct detail.",
+                "Second correct detail.",
+                "Third correct detail.",
+                "Fourth correct detail."
+            ]
+        }],
+        "Speaking": [{
+            question: "Describe a memorable event and explain why it was important to you. [6]",
+            marks: 6,
+            markScheme: [
+                "Identifies the event.",
+                "Provides relevant background.",
+                "Describes what happened.",
+                "Explains personal feelings.",
+                "Gives reasons for its importance.",
+                "Communicates ideas clearly."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Correct four sentences containing errors in tense, subject-verb agreement, articles and prepositions. [4]",
+            marks: 4,
+            markScheme: [
+                "Correct tense.",
+                "Correct subject-verb agreement.",
+                "Correct article.",
+                "Correct preposition."
+            ]
+        }],
+        "Everyday Communication": [{
+            question: "Write a dialogue between two students arranging a study session. Include the time, location and subjects they will study. [6]",
+            marks: 6,
+            markScheme: [
+                "Appropriate opening.",
+                "Suggests a time.",
+                "Suggests a location.",
+                "Discusses subjects.",
+                "Responds appropriately.",
+                "Uses clear everyday English."
+            ]
+        }]
+    }
+};
+
+// Add new IGCSE subjects to both existing databases.
+// Existing subjects and questions are preserved.
+Object.assign(igcseTopicalQuestions, newIGCSETopicalQuestions);
+Object.assign(igcseExtendedTopicalQuestions, newIGCSETopicalQuestions);
 
 
 
+
+
+
+
+
+
+
+// ==========================================
+// NEW AS LEVEL TOPICAL QUESTIONS
+// ==========================================
+
+const newASLevelTopicalQuestions = {
+
+    "Hindi Language": {
+        "Reading Comprehension": [{
+            question: "Read an unseen Hindi passage and explain its main argument using four relevant details. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the main argument.",
+                "Identifies a relevant detail.",
+                "Explains the detail.",
+                "Identifies a second detail.",
+                "Explains the second detail.",
+                "Identifies a third detail.",
+                "Identifies a fourth detail.",
+                "Uses accurate evidence from the passage."
+            ]
+        }],
+        "Directed Writing": [{
+            question: "विद्यालय में खेलकूद के महत्व पर प्रधानाचार्य को एक औपचारिक पत्र लिखिए। [10]",
+            marks: 10,
+            markScheme: [
+                "Uses an appropriate formal format.",
+                "Introduces the subject clearly.",
+                "Explains the importance of sports.",
+                "Discusses physical benefits.",
+                "Discusses mental and social benefits.",
+                "Provides relevant examples.",
+                "Presents arguments logically.",
+                "Uses appropriate formal vocabulary.",
+                "Uses accurate Hindi grammar.",
+                "Provides a suitable conclusion."
+            ]
+        }],
+        "Essay Writing": [{
+            question: "क्या आधुनिक तकनीक ने विद्यार्थियों की शिक्षा को बेहतर बनाया है? अपने विचारों सहित निबंध लिखिए। [10]",
+            marks: 10,
+            markScheme: [
+                "Clear introduction.",
+                "Establishes a relevant viewpoint.",
+                "Develops a supporting argument.",
+                "Provides relevant examples.",
+                "Discusses possible disadvantages.",
+                "Considers an alternative viewpoint.",
+                "Uses logical paragraphing.",
+                "Uses varied vocabulary.",
+                "Uses accurate grammar.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Translation": [{
+            question: "Translate a short English passage about education, technology and daily life into accurate, natural Hindi. [6]",
+            marks: 6,
+            markScheme: [
+                "Accurate transfer of meaning.",
+                "Correct vocabulary.",
+                "Correct tense usage.",
+                "Correct grammatical structures.",
+                "Natural Hindi expressions.",
+                "Maintains the original meaning."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Correct six Hindi sentences containing errors in verb forms, sentence structure, agreement and vocabulary. [6]",
+            marks: 6,
+            markScheme: [
+                "Correct verb form.",
+                "Correct agreement.",
+                "Correct sentence structure.",
+                "Appropriate vocabulary.",
+                "Correct grammatical construction.",
+                "Maintains intended meaning."
+            ]
+        }],
+        "Language Analysis": [{
+            question: "Analyse how a Hindi writer uses vocabulary, tone and sentence structure to communicate an argument. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the writer's purpose.",
+                "Identifies relevant vocabulary.",
+                "Explains vocabulary choices.",
+                "Identifies the tone.",
+                "Explains how tone influences meaning.",
+                "Analyses sentence structure.",
+                "Uses relevant textual evidence.",
+                "Provides a developed interpretation."
+            ]
+        }]
+    },
+
+    "Hindi Literature": {
+        "Prose": [{
+            question: "Analyse how a prose writer develops the central conflict in a literary extract. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the central conflict.",
+                "Explains the situation.",
+                "Analyses character behaviour.",
+                "Uses textual evidence.",
+                "Discusses narrative techniques.",
+                "Analyses language choices.",
+                "Explains the development of tension.",
+                "Considers the reader's response.",
+                "Provides a developed interpretation.",
+                "Uses clear analytical writing."
+            ]
+        }],
+        "Poetry": [{
+            question: "Analyse how imagery, rhythm and language contribute to the meaning of a Hindi poem. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the central theme.",
+                "Identifies relevant imagery.",
+                "Explains imagery.",
+                "Analyses vocabulary.",
+                "Discusses rhythm or sound.",
+                "Explains the poet's tone.",
+                "Uses textual evidence.",
+                "Explains emotional impact.",
+                "Develops an interpretation.",
+                "Uses appropriate literary terminology."
+            ]
+        }],
+        "Literary Analysis": [{
+            question: "Analyse how a writer uses literary techniques to communicate the main ideas of a text. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the main ideas.",
+                "Identifies literary techniques.",
+                "Explains a relevant technique.",
+                "Analyses language choices.",
+                "Uses textual evidence.",
+                "Discusses structure.",
+                "Explains the writer's purpose.",
+                "Discusses the reader's response.",
+                "Develops a coherent argument.",
+                "Uses appropriate terminology."
+            ]
+        }],
+        "Themes and Characters": [{
+            question: "Discuss how a central character represents one of the major themes in a literary work. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the character.",
+                "Identifies a major theme.",
+                "Explains the character's role.",
+                "Discusses relevant events.",
+                "Analyses character development.",
+                "Uses textual evidence.",
+                "Explains the relationship between character and theme.",
+                "Considers the writer's message.",
+                "Develops a clear argument.",
+                "Uses relevant literary terminology."
+            ]
+        }],
+        "Language and Style": [{
+            question: "Explain how a writer's choice of language and style creates a particular atmosphere in a literary extract. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the atmosphere.",
+                "Identifies relevant vocabulary.",
+                "Explains word choices.",
+                "Analyses imagery.",
+                "Discusses sentence structure.",
+                "Uses textual evidence.",
+                "Explains the reader's response.",
+                "Provides a developed analysis."
+            ]
+        }],
+        "Critical Appreciation": [{
+            question: "Evaluate the effectiveness of a literary work in communicating its central message. Support your answer with textual references. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the central message.",
+                "Demonstrates understanding of the work.",
+                "Discusses relevant literary techniques.",
+                "Uses textual evidence.",
+                "Analyses language.",
+                "Discusses structure.",
+                "Evaluates effectiveness.",
+                "Considers alternative interpretations.",
+                "Develops a supported judgement.",
+                "Presents a coherent conclusion."
+            ]
+        }]
+    },
+
+    "French Language": {
+        "Reading Comprehension": [{
+            question: "Read an unseen French passage and explain its main argument using four relevant details. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the main argument.",
+                "Identifies a relevant detail.",
+                "Explains its meaning.",
+                "Identifies another detail.",
+                "Explains the second detail.",
+                "Identifies further supporting information.",
+                "Uses appropriate textual evidence.",
+                "Provides a clear interpretation."
+            ]
+        }],
+        "Essay Writing": [{
+            question: "Rédigez un essai sur les avantages et les inconvénients des réseaux sociaux chez les jeunes. [10]",
+            marks: 10,
+            markScheme: [
+                "Clear introduction.",
+                "Presents advantages.",
+                "Explains advantages.",
+                "Presents disadvantages.",
+                "Explains disadvantages.",
+                "Uses relevant examples.",
+                "Develops a personal viewpoint.",
+                "Uses logical organisation.",
+                "Uses accurate French.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Translation": [{
+            question: "Translate a passage about education, technology and social life from English into natural French. [6]",
+            marks: 6,
+            markScheme: [
+                "Accurate meaning.",
+                "Correct vocabulary.",
+                "Correct verb forms.",
+                "Correct grammatical structures.",
+                "Natural French expressions.",
+                "Maintains the original message."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Correct six French sentences containing errors in tense, agreement, articles and pronouns. [6]",
+            marks: 6,
+            markScheme: [
+                "Correct tense.",
+                "Correct adjective agreement.",
+                "Correct article.",
+                "Correct pronoun.",
+                "Correct sentence structure.",
+                "Maintains intended meaning."
+            ]
+        }],
+        "Listening and Speaking Skills": [{
+            question: "Prepare a spoken response in French describing an important social issue and suggesting possible solutions. [8]",
+            marks: 8,
+            markScheme: [
+                "Introduces the issue.",
+                "Explains its importance.",
+                "Provides relevant examples.",
+                "Discusses its effects.",
+                "Suggests a solution.",
+                "Suggests another solution.",
+                "Uses appropriate French vocabulary.",
+                "Communicates ideas coherently."
+            ]
+        }],
+        "Language Analysis": [{
+            question: "Analyse how a French writer uses tone, vocabulary and sentence structures to influence readers. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the writer's purpose.",
+                "Identifies relevant vocabulary.",
+                "Explains vocabulary choices.",
+                "Identifies tone.",
+                "Explains the effect of tone.",
+                "Analyses sentence structures.",
+                "Uses textual evidence.",
+                "Develops an interpretation."
+            ]
+        }]
+    },
+
+    "Psychology": {
+        "Research Methods": [{
+            question: "Explain the difference between independent measures and repeated measures experimental designs. [6]",
+            marks: 6,
+            markScheme: [
+                "Independent measures use different participants in each condition.",
+                "Repeated measures use the same participants in each condition.",
+                "Independent measures avoid order effects.",
+                "Repeated measures control participant variables.",
+                "Independent measures may have participant differences.",
+                "Repeated measures may have order effects."
+            ]
+        }],
+        "Core Studies": [{
+            question: "Explain how a psychological core study can be evaluated in terms of validity, reliability and generalisability. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the study's aim or procedure.",
+                "Explains validity.",
+                "Applies validity to the study.",
+                "Explains reliability.",
+                "Applies reliability to the study.",
+                "Explains generalisability.",
+                "Discusses a relevant limitation or strength.",
+                "Provides a supported evaluation."
+            ]
+        }],
+        "Approaches and Perspectives": [{
+            question: "Compare the behaviourist and cognitive approaches to explaining human behaviour. [8]",
+            marks: 8,
+            markScheme: [
+                "Explains the behaviourist approach.",
+                "Discusses learning through conditioning.",
+                "Explains the cognitive approach.",
+                "Discusses internal mental processes.",
+                "Identifies a difference.",
+                "Identifies a similarity or further difference.",
+                "Uses relevant psychological terminology.",
+                "Provides a clear comparison."
+            ]
+        }],
+        "Psychological Concepts": [{
+            question: "Explain the relationship between stress and performance using a psychological theory. [6]",
+            marks: 6,
+            markScheme: [
+                "Defines stress or arousal.",
+                "Explains the relationship with performance.",
+                "Identifies an appropriate theory.",
+                "Explains the theory.",
+                "Provides a relevant example.",
+                "Applies the theory to performance."
+            ]
+        }],
+        "Applications of Psychology": [{
+            question: "Discuss how psychological research can be applied to improve learning in schools. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies a relevant psychological concept.",
+                "Explains its relevance to learning.",
+                "Provides a classroom application.",
+                "Discusses a possible benefit.",
+                "Provides another application.",
+                "Discusses possible limitations.",
+                "Uses psychological terminology.",
+                "Provides a reasoned conclusion."
+            ]
+        }]
+    },
+
+    "English General Paper": {
+        "The Environment": [{
+            question: "To what extent should governments prioritise environmental protection over economic development? [20]",
+            marks: 20,
+            markScheme: [
+                "Clear understanding of the issue.",
+                "Developed argument for environmental protection.",
+                "Relevant examples.",
+                "Developed discussion of economic development.",
+                "Considers competing priorities.",
+                "Evaluates government responsibilities.",
+                "Considers different perspectives.",
+                "Logical organisation.",
+                "Clear and relevant conclusion.",
+                "Accurate expression and vocabulary."
+            ]
+        }],
+        "Science and Technology": [{
+            question: "Does technological progress always improve the quality of human life? [20]",
+            marks: 20,
+            markScheme: [
+                "Clear position.",
+                "Explains technological benefits.",
+                "Uses relevant examples.",
+                "Discusses possible disadvantages.",
+                "Considers social consequences.",
+                "Considers ethical concerns.",
+                "Evaluates different perspectives.",
+                "Develops a balanced argument.",
+                "Logical structure.",
+                "Supported conclusion."
+            ]
+        }],
+        "Education": [{
+            question: "Should examinations be replaced by continuous assessment in schools? [20]",
+            marks: 20,
+            markScheme: [
+                "Understands the assessment debate.",
+                "Explains benefits of examinations.",
+                "Explains limitations of examinations.",
+                "Discusses continuous assessment.",
+                "Provides relevant examples.",
+                "Considers fairness.",
+                "Considers academic standards.",
+                "Evaluates alternative viewpoints.",
+                "Develops a clear argument.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Society and Culture": [{
+            question: "How far does globalisation threaten local cultures and traditions? [20]",
+            marks: 20,
+            markScheme: [
+                "Defines the relevant issue.",
+                "Explains cultural globalisation.",
+                "Discusses possible threats.",
+                "Provides relevant examples.",
+                "Discusses cultural exchange.",
+                "Considers cultural preservation.",
+                "Evaluates different perspectives.",
+                "Develops a balanced argument.",
+                "Logical organisation.",
+                "Supported conclusion."
+            ]
+        }],
+        "Politics and Governance": [{
+            question: "How important is public participation in ensuring effective government? [20]",
+            marks: 20,
+            markScheme: [
+                "Explains public participation.",
+                "Discusses democratic accountability.",
+                "Explains the importance of elections or civic engagement.",
+                "Provides relevant examples.",
+                "Discusses government transparency.",
+                "Considers limitations.",
+                "Evaluates different viewpoints.",
+                "Develops a coherent argument.",
+                "Uses relevant examples.",
+                "Provides a supported conclusion."
+            ]
+        }],
+        "Economics": [{
+            question: "Should governments intervene more actively to reduce income inequality? [20]",
+            marks: 20,
+            markScheme: [
+                "Explains income inequality.",
+                "Discusses causes.",
+                "Explains possible government interventions.",
+                "Discusses benefits.",
+                "Discusses possible disadvantages.",
+                "Uses relevant examples.",
+                "Considers economic consequences.",
+                "Evaluates alternative viewpoints.",
+                "Develops a balanced argument.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Media": [{
+            question: "To what extent does social media influence public opinion? [20]",
+            marks: 20,
+            markScheme: [
+                "Explains the role of social media.",
+                "Discusses influence on public opinion.",
+                "Provides relevant examples.",
+                "Discusses misinformation.",
+                "Considers positive uses.",
+                "Considers negative effects.",
+                "Evaluates different perspectives.",
+                "Develops a balanced argument.",
+                "Logical organisation.",
+                "Supported conclusion."
+            ]
+        }],
+        "Global Issues": [{
+            question: "Is international cooperation essential for solving global problems? [20]",
+            marks: 20,
+            markScheme: [
+                "Identifies relevant global problems.",
+                "Explains the need for cooperation.",
+                "Discusses international organisations.",
+                "Uses relevant examples.",
+                "Explains possible benefits.",
+                "Discusses limitations.",
+                "Considers national interests.",
+                "Evaluates alternative perspectives.",
+                "Develops a clear argument.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Essay Writing and Argumentation": [{
+            question: "Write an argumentative essay on the statement: 'Individual actions are more important than government policies in solving social problems.' [20]",
+            marks: 20,
+            markScheme: [
+                "Clear interpretation of the statement.",
+                "Establishes a position.",
+                "Develops a first argument.",
+                "Provides supporting evidence.",
+                "Develops a contrasting argument.",
+                "Considers government responsibility.",
+                "Considers individual responsibility.",
+                "Evaluates competing arguments.",
+                "Uses logical structure.",
+                "Provides a supported conclusion."
+            ]
+        }]
+    },
+
+    "English Language": {
+        "Text Analysis": [{
+            question: "Analyse how an unseen text uses language and structure to influence its audience. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the writer's purpose.",
+                "Identifies the intended audience.",
+                "Uses relevant textual evidence.",
+                "Analyses vocabulary.",
+                "Explains tone.",
+                "Analyses sentence structures.",
+                "Discusses structural choices.",
+                "Explains the intended effect.",
+                "Develops interpretations.",
+                "Uses appropriate terminology."
+            ]
+        }],
+        "Directed Writing": [{
+            question: "Write a formal article arguing whether schools should introduce a four-day school week. [12]",
+            marks: 12,
+            markScheme: [
+                "Appropriate format.",
+                "Clear introduction.",
+                "Establishes a viewpoint.",
+                "Develops relevant arguments.",
+                "Uses supporting examples.",
+                "Considers opposing views.",
+                "Uses persuasive language.",
+                "Maintains appropriate register.",
+                "Logical organisation.",
+                "Effective conclusion.",
+                "Accurate vocabulary.",
+                "Accurate grammar."
+            ]
+        }],
+        "Writing for Different Audiences": [{
+            question: "Write two short accounts of the same school event: one for a school newsletter and one for a personal blog. [10]",
+            marks: 10,
+            markScheme: [
+                "Appropriate newsletter style.",
+                "Suitable newsletter audience awareness.",
+                "Appropriate formal or neutral register.",
+                "Relevant information.",
+                "Appropriate blog style.",
+                "Personal voice.",
+                "Suitable informal language.",
+                "Clear contrast between audiences.",
+                "Effective organisation.",
+                "Accurate expression."
+            ]
+        }],
+        "Language and Context": [{
+            question: "Explain how context, audience and purpose influence language choices in two different texts. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies the context of the first text.",
+                "Explains its audience.",
+                "Explains its purpose.",
+                "Identifies relevant language choices.",
+                "Identifies the context of the second text.",
+                "Compares language choices.",
+                "Uses textual evidence.",
+                "Develops a clear comparison."
+            ]
+        }],
+        "Linguistic Frameworks": [{
+            question: "Analyse an unseen text using relevant linguistic frameworks, including lexis, grammar and discourse. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies relevant lexical features.",
+                "Analyses word choices.",
+                "Identifies grammatical features.",
+                "Explains sentence structures.",
+                "Identifies discourse features.",
+                "Discusses cohesion.",
+                "Uses appropriate terminology.",
+                "Provides textual evidence.",
+                "Explains effects.",
+                "Develops a coherent analysis."
+            ]
+        }],
+        "Language Change": [{
+            question: "Explain two major factors that have contributed to changes in the English language over time. [8]",
+            marks: 8,
+            markScheme: [
+                "Identifies a factor influencing language change.",
+                "Explains its influence.",
+                "Provides a relevant example.",
+                "Identifies a second factor.",
+                "Explains its influence.",
+                "Provides another example.",
+                "Uses relevant linguistic terminology.",
+                "Provides a clear explanation."
+            ]
+        }],
+        "Child Language Acquisition": [{
+            question: "Discuss how children develop vocabulary and grammatical structures during early language acquisition. [10]",
+            marks: 10,
+            markScheme: [
+                "Explains early language development.",
+                "Discusses vocabulary development.",
+                "Explains grammatical development.",
+                "Discusses the role of caregivers.",
+                "Discusses social interaction.",
+                "Uses relevant examples.",
+                "Explains a relevant theory.",
+                "Considers individual variation.",
+                "Uses appropriate terminology.",
+                "Develops a coherent discussion."
+            ]
+        }]
+    }
+};
+
+Object.assign(asLevelTopicalQuestions, newASLevelTopicalQuestions);
+
+
+
+// ==========================================
+// NEW A LEVEL TOPICAL QUESTIONS
+// ==========================================
+
+const newALevelTopicalQuestions = {
+
+    "Hindi": {
+        "Reading Comprehension": [{
+            question: "एक अपठित गद्यांश का विश्लेषण करते हुए लेखक के मुख्य तर्क और उसके समर्थन में दिए गए उदाहरणों की व्याख्या कीजिए। [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the main argument.",
+                "Explains the writer's viewpoint.",
+                "Identifies relevant supporting details.",
+                "Explains the significance of examples.",
+                "Analyses the writer's language.",
+                "Identifies tone and purpose.",
+                "Uses relevant textual evidence.",
+                "Develops an interpretation.",
+                "Uses accurate Hindi.",
+                "Presents a coherent response."
+            ]
+        }],
+        "Essay Writing": [{
+            question: "क्या वैश्वीकरण भारतीय संस्कृति के लिए अवसर और चुनौती दोनों प्रस्तुत करता है? तर्क सहित निबंध लिखिए। [12]",
+            marks: 12,
+            markScheme: [
+                "Clear introduction.",
+                "Establishes a viewpoint.",
+                "Explains cultural opportunities.",
+                "Provides relevant examples.",
+                "Discusses cultural challenges.",
+                "Explains possible consequences.",
+                "Considers alternative viewpoints.",
+                "Develops logical arguments.",
+                "Uses appropriate vocabulary.",
+                "Uses accurate grammar.",
+                "Maintains coherent structure.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Translation": [{
+            question: "Translate an extended English passage discussing education, social change and cultural identity into accurate and natural Hindi. [8]",
+            marks: 8,
+            markScheme: [
+                "Accurate transfer of meaning.",
+                "Appropriate vocabulary.",
+                "Correct verb forms.",
+                "Accurate tense usage.",
+                "Correct grammatical structures.",
+                "Natural Hindi expressions.",
+                "Maintains the original tone.",
+                "Produces a coherent translation."
+            ]
+        }],
+        "Language Analysis": [{
+            question: "Analyse how a Hindi writer uses linguistic choices, tone and structure to communicate a particular viewpoint. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the writer's purpose.",
+                "Identifies the main viewpoint.",
+                "Analyses vocabulary choices.",
+                "Explains tone.",
+                "Analyses sentence structures.",
+                "Discusses rhetorical techniques.",
+                "Uses relevant textual evidence.",
+                "Explains the effects on readers.",
+                "Develops a critical interpretation.",
+                "Uses appropriate terminology."
+            ]
+        }],
+        "Literary and Cultural Contexts": [{
+            question: "Discuss how historical and cultural contexts influence the themes and characters of a Hindi literary work. [12]",
+            marks: 12,
+            markScheme: [
+                "Identifies the literary work.",
+                "Explains its historical context.",
+                "Explains relevant cultural influences.",
+                "Identifies major themes.",
+                "Discusses character representation.",
+                "Uses textual evidence.",
+                "Analyses the writer's intentions.",
+                "Explains relevant social values.",
+                "Considers alternative interpretations.",
+                "Develops a critical argument.",
+                "Uses appropriate literary terminology.",
+                "Provides a reasoned conclusion."
+            ]
+        }]
+    },
+
+    "French Language": {
+        "Reading Comprehension": [{
+            question: "Lisez un texte inédit en français et analysez les arguments principaux de l'auteur en vous appuyant sur des exemples précis. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the main argument.",
+                "Explains the writer's viewpoint.",
+                "Identifies supporting details.",
+                "Explains relevant examples.",
+                "Analyses vocabulary.",
+                "Identifies tone.",
+                "Uses textual evidence.",
+                "Develops an interpretation.",
+                "Uses accurate French.",
+                "Presents a coherent response."
+            ]
+        }],
+        "Essay Writing": [{
+            question: "La mondialisation améliore-t-elle toujours la qualité de vie ? Discutez cette affirmation dans un essai argumentatif. [12]",
+            marks: 12,
+            markScheme: [
+                "Clear introduction.",
+                "Establishes a viewpoint.",
+                "Explains advantages of globalisation.",
+                "Provides relevant examples.",
+                "Discusses disadvantages.",
+                "Explains social or cultural effects.",
+                "Considers alternative viewpoints.",
+                "Develops balanced arguments.",
+                "Uses appropriate vocabulary.",
+                "Uses accurate French grammar.",
+                "Maintains logical organisation.",
+                "Provides a supported conclusion."
+            ]
+        }],
+        "Translation": [{
+            question: "Translate an extended English passage about modern society, education and environmental challenges into natural French. [8]",
+            marks: 8,
+            markScheme: [
+                "Accurate transfer of meaning.",
+                "Appropriate vocabulary.",
+                "Correct verb conjugations.",
+                "Accurate tense usage.",
+                "Correct adjective agreements.",
+                "Correct grammatical structures.",
+                "Natural French expressions.",
+                "Maintains the original message."
+            ]
+        }],
+        "Grammar and Vocabulary": [{
+            question: "Rewrite eight French sentences correcting errors in complex tenses, pronouns, agreement and sentence structure. [8]",
+            marks: 8,
+            markScheme: [
+                "Correct tense usage.",
+                "Correct verb conjugation.",
+                "Correct pronoun usage.",
+                "Correct adjective agreement.",
+                "Correct article usage.",
+                "Correct prepositions.",
+                "Correct sentence construction.",
+                "Maintains intended meaning."
+            ]
+        }],
+        "French Society": [{
+            question: "Dans quelle mesure les changements sociaux ont-ils transformé la vie des jeunes en France ? Discutez avec des exemples. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies relevant social changes.",
+                "Discusses education or employment.",
+                "Discusses family or relationships.",
+                "Explains changes in lifestyles.",
+                "Provides relevant examples.",
+                "Considers different perspectives.",
+                "Explains positive effects.",
+                "Discusses possible challenges.",
+                "Uses accurate French.",
+                "Provides a developed conclusion."
+            ]
+        }],
+        "French Culture": [{
+            question: "Analysez l'importance de la culture française dans la société contemporaine, en faisant référence à des exemples précis. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies relevant aspects of French culture.",
+                "Discusses cultural traditions.",
+                "Explains the importance of language.",
+                "Discusses arts or literature.",
+                "Provides relevant examples.",
+                "Explains cultural identity.",
+                "Considers contemporary influences.",
+                "Develops a balanced argument.",
+                "Uses appropriate French vocabulary.",
+                "Provides a coherent conclusion."
+            ]
+        }],
+        "Literary and Cultural Topics": [{
+            question: "Discuss how a literary or cultural work reflects important values and social issues in the French-speaking world. [12]",
+            marks: 12,
+            markScheme: [
+                "Identifies the chosen work or topic.",
+                "Explains its context.",
+                "Identifies relevant themes.",
+                "Discusses social values.",
+                "Analyses cultural references.",
+                "Uses specific examples.",
+                "Explains the creator's viewpoint.",
+                "Considers alternative interpretations.",
+                "Develops critical analysis.",
+                "Uses appropriate terminology.",
+                "Maintains logical organisation.",
+                "Provides a supported conclusion."
+            ]
+        }]
+    },
+
+    "Psychology": {
+        "Research Methods": [{
+            question: "Evaluate the strengths and limitations of using experiments to investigate human behaviour. [10]",
+            marks: 10,
+            markScheme: [
+                "Explains the experimental method.",
+                "Identifies control of variables.",
+                "Discusses cause-and-effect conclusions.",
+                "Explains replicability.",
+                "Discusses ecological validity.",
+                "Discusses demand characteristics.",
+                "Considers ethical issues.",
+                "Uses relevant examples.",
+                "Develops a balanced evaluation.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Psychological Approaches": [{
+            question: "Compare and evaluate the biological, cognitive and behavioural approaches to explaining human behaviour. [12]",
+            marks: 12,
+            markScheme: [
+                "Explains the biological approach.",
+                "Discusses the role of the brain or genetics.",
+                "Explains the cognitive approach.",
+                "Discusses mental processes.",
+                "Explains the behavioural approach.",
+                "Discusses conditioning and learning.",
+                "Identifies similarities.",
+                "Identifies differences.",
+                "Evaluates strengths.",
+                "Evaluates limitations.",
+                "Uses psychological terminology.",
+                "Provides a balanced conclusion."
+            ]
+        }],
+        "Biological Psychology": [{
+            question: "Explain how the structure and functioning of the nervous system influence human behaviour. [10]",
+            marks: 10,
+            markScheme: [
+                "Identifies the central nervous system.",
+                "Explains the role of the brain.",
+                "Identifies the peripheral nervous system.",
+                "Explains communication between neurons.",
+                "Discusses neurotransmitters.",
+                "Explains neural communication.",
+                "Links biological processes to behaviour.",
+                "Provides relevant examples.",
+                "Uses accurate terminology.",
+                "Develops a coherent explanation."
+            ]
+        }],
+        "Cognitive Psychology": [{
+            question: "Evaluate the role of attention and memory in human information processing. [10]",
+            marks: 10,
+            markScheme: [
+                "Explains attention.",
+                "Discusses selective attention.",
+                "Explains memory processes.",
+                "Discusses encoding.",
+                "Discusses storage.",
+                "Discusses retrieval.",
+                "Explains the relationship between attention and memory.",
+                "Uses relevant research or examples.",
+                "Evaluates a relevant theory.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Learning Psychology": [{
+            question: "Compare classical conditioning and operant conditioning as explanations of learning. [10]",
+            marks: 10,
+            markScheme: [
+                "Defines classical conditioning.",
+                "Explains association between stimuli.",
+                "Defines operant conditioning.",
+                "Explains reinforcement.",
+                "Explains punishment.",
+                "Identifies differences.",
+                "Uses relevant examples.",
+                "Discusses applications.",
+                "Evaluates the approaches.",
+                "Provides a clear comparison."
+            ]
+        }],
+        "Social Psychology": [{
+            question: "Discuss the factors that influence conformity and obedience in social situations. [10]",
+            marks: 10,
+            markScheme: [
+                "Defines conformity.",
+                "Explains informational influence.",
+                "Explains normative influence.",
+                "Defines obedience.",
+                "Discusses authority.",
+                "Discusses situational influences.",
+                "Uses relevant psychological research.",
+                "Explains individual differences.",
+                "Evaluates research evidence.",
+                "Provides a reasoned conclusion."
+            ]
+        }],
+        "Psychological Issues and Debates": [{
+            question: "Discuss the nature versus nurture debate and explain its importance in understanding human behaviour. [12]",
+            marks: 12,
+            markScheme: [
+                "Explains the nature perspective.",
+                "Discusses genetic influences.",
+                "Explains the nurture perspective.",
+                "Discusses environmental influences.",
+                "Provides relevant examples.",
+                "Explains interaction between nature and nurture.",
+                "Discusses reductionism or holism.",
+                "Considers determinism or free will.",
+                "Uses relevant research.",
+                "Evaluates different perspectives.",
+                "Develops a balanced argument.",
+                "Provides a reasoned conclusion."
+            ]
+        }]
+    },
+
+    "English Language": {
+        "Text Analysis": [{
+            question: "Analyse how a writer uses language, form and structure to create meaning and influence a specific audience in an unseen text. [12]",
+            marks: 12,
+            markScheme: [
+                "Identifies purpose.",
+                "Identifies audience.",
+                "Analyses vocabulary.",
+                "Analyses tone.",
+                "Discusses sentence structures.",
+                "Analyses form.",
+                "Discusses structural organisation.",
+                "Uses relevant textual evidence.",
+                "Explains language effects.",
+                "Uses linguistic terminology.",
+                "Develops interpretations.",
+                "Presents a coherent analysis."
+            ]
+        }],
+        "Directed Writing": [{
+            question: "Write a persuasive speech arguing whether social media companies should take greater responsibility for the content published on their platforms. [15]",
+            marks: 15,
+            markScheme: [
+                "Appropriate speech format.",
+                "Engaging opening.",
+                "Clear central argument.",
+                "Developed supporting points.",
+                "Relevant examples.",
+                "Considers opposing arguments.",
+                "Uses persuasive techniques.",
+                "Uses rhetorical devices.",
+                "Maintains audience awareness.",
+                "Appropriate register.",
+                "Logical organisation.",
+                "Effective transitions.",
+                "Strong conclusion.",
+                "Accurate vocabulary.",
+                "Accurate grammar."
+            ]
+        }],
+        "Writing for Different Audiences": [{
+            question: "Write two versions of a report about a school environmental campaign: one for the school management and one for a student magazine. [12]",
+            marks: 12,
+            markScheme: [
+                "Appropriate management report format.",
+                "Formal register for management.",
+                "Relevant factual information.",
+                "Clear recommendations.",
+                "Appropriate student magazine format.",
+                "Audience-appropriate language.",
+                "Engaging presentation.",
+                "Clear difference in tone.",
+                "Effective organisation.",
+                "Accurate expression.",
+                "Relevant detail.",
+                "Maintains purpose in both versions."
+            ]
+        }],
+        "Language and Context": [{
+            question: "Evaluate how social context, audience and purpose influence language variation in spoken and written English. [10]",
+            marks: 10,
+            markScheme: [
+                "Explains social context.",
+                "Explains audience.",
+                "Explains purpose.",
+                "Discusses spoken language.",
+                "Discusses written language.",
+                "Explains language variation.",
+                "Uses relevant examples.",
+                "Applies linguistic terminology.",
+                "Develops an argument.",
+                "Provides a supported conclusion."
+            ]
+        }],
+        "Linguistic Frameworks": [{
+            question: "Analyse an unseen text using lexical, grammatical, phonological and discourse frameworks where relevant. [12]",
+            marks: 12,
+            markScheme: [
+                "Identifies lexical features.",
+                "Analyses vocabulary.",
+                "Identifies grammatical features.",
+                "Analyses sentence structures.",
+                "Identifies relevant phonological features where applicable.",
+                "Discusses discourse organisation.",
+                "Explains cohesion.",
+                "Uses appropriate terminology.",
+                "Provides textual evidence.",
+                "Explains language effects.",
+                "Develops an interpretation.",
+                "Presents a coherent analysis."
+            ]
+        }],
+        "Language Change": [{
+            question: "Evaluate the influence of technology, globalisation and social change on the development of the English language. [12]",
+            marks: 12,
+            markScheme: [
+                "Explains language change.",
+                "Discusses technological influence.",
+                "Uses digital communication examples.",
+                "Discusses globalisation.",
+                "Explains language contact.",
+                "Discusses social change.",
+                "Uses relevant linguistic examples.",
+                "Explains changes in vocabulary.",
+                "Discusses changes in usage.",
+                "Evaluates different influences.",
+                "Uses appropriate terminology.",
+                "Provides a supported conclusion."
+            ]
+        }],
+        "Child Language Acquisition": [{
+            question: "Evaluate different theories of child language acquisition, referring to the role of interaction, imitation and cognitive development. [12]",
+            marks: 12,
+            markScheme: [
+                "Explains a behaviourist perspective.",
+                "Discusses imitation.",
+                "Discusses reinforcement.",
+                "Explains an innatist perspective.",
+                "Discusses language acquisition mechanisms.",
+                "Explains an interactionist perspective.",
+                "Discusses caregiver interaction.",
+                "Explains cognitive development.",
+                "Uses relevant examples or research.",
+                "Evaluates theoretical perspectives.",
+                "Uses appropriate terminology.",
+                "Provides a balanced conclusion."
+            ]
+        }]
+    }
+};
+
+Object.assign(aLevelTopicalQuestions, newALevelTopicalQuestions);
+
+// ======================================
+// NEW SUBJECT QUIZ QUESTIONS
+// ======================================
+
+function createBridgeQuizQuestion(question, a, b, c, d, answer) {
+    return {
+        question: question,
+        options: [a, b, c, d],
+        answer: answer
+    };
+}
+Object.assign(quizDatabase["IGCSE"], {
+
+    "Hindi as a Second Language": [
+        createBridgeQuizQuestion("Which word is a synonym of 'खुशी'?", "दुःख", "आनंद", "क्रोध", "भय", "आनंद"),
+        createBridgeQuizQuestion("What is the plural of 'लड़का'?", "लड़की", "लड़के", "लड़कपन", "लड़कों का", "लड़के"),
+        createBridgeQuizQuestion("Which is the correct past-tense sentence?", "मैं स्कूल जाता हूँ।", "मैं स्कूल जाऊँगा।", "मैं स्कूल गया था।", "मैं स्कूल जा रहा हूँ।", "मैं स्कूल गया था।"),
+        createBridgeQuizQuestion("What is the opposite of 'ऊँचा'?", "लंबा", "नीचा", "बड़ा", "चौड़ा", "नीचा"),
+        createBridgeQuizQuestion("Which word is a pronoun?", "किताब", "सुंदर", "वह", "दौड़ना", "वह"),
+        createBridgeQuizQuestion("Complete the sentence: राम और श्याम ___ खेल रहे हैं।", "है", "हूँ", "हैं", "था", "हैं"),
+        createBridgeQuizQuestion("Which word means 'environment'?", "पर्यावरण", "परिवार", "विद्यालय", "समाचार", "पर्यावरण"),
+        createBridgeQuizQuestion("Which sentence is a question?", "आज मौसम अच्छा है।", "तुम कहाँ जा रहे हो?", "मुझे किताब पसंद है।", "वह घर पर है।", "तुम कहाँ जा रहे हो?"),
+        createBridgeQuizQuestion("What is the feminine form of 'अध्यापक'?", "अध्यापन", "अध्यापिका", "अध्यापकता", "अध्याय", "अध्यापिका"),
+        createBridgeQuizQuestion("Which connector expresses contrast?", "क्योंकि", "इसलिए", "लेकिन", "और", "लेकिन")
+    ],
+
+    "French – Foreign Language": [
+        createBridgeQuizQuestion("What does 'Bonjour' mean?", "Good night", "Hello / Good morning", "Goodbye", "Thank you", "Hello / Good morning"),
+        createBridgeQuizQuestion("Choose the correct article: ___ école.", "Le", "La", "L'", "Les", "L'"),
+        createBridgeQuizQuestion("What is the plural of 'un livre'?", "Des livres", "Une livre", "Du livre", "Le livres", "Des livres"),
+        createBridgeQuizQuestion("Choose the correct form: Nous ___ français.", "parle", "parles", "parlons", "parlez", "parlons"),
+        createBridgeQuizQuestion("What does 'Je voudrais' mean?", "I would like", "I have", "I must", "I know", "I would like"),
+        createBridgeQuizQuestion("Which word means 'yesterday'?", "Demain", "Aujourd'hui", "Hier", "Maintenant", "Hier"),
+        createBridgeQuizQuestion("Complete: Elle ___ quinze ans.", "ai", "as", "a", "avons", "a"),
+        createBridgeQuizQuestion("What is the opposite of 'facile'?", "Rapide", "Difficile", "Petit", "Heureux", "Difficile"),
+        createBridgeQuizQuestion("Which phrase is used to ask someone's name?", "Quel âge as-tu ?", "Comment tu t'appelles ?", "Où habites-tu ?", "Ça va ?", "Comment tu t'appelles ?"),
+        createBridgeQuizQuestion("Choose the correct preposition: Je vais ___ France.", "au", "aux", "en", "à", "en")
+    ],
+
+    "First Language English (FLE)": [
+        createBridgeQuizQuestion("Which technique gives human qualities to an object?", "Simile", "Personification", "Alliteration", "Irony", "Personification"),
+        createBridgeQuizQuestion("What is the main purpose of a thesis statement?", "To introduce the writer's main argument", "To list every source", "To end the essay", "To describe the setting", "To introduce the writer's main argument"),
+        createBridgeQuizQuestion("Which sentence uses a metaphor?", "The room was as cold as ice.", "The wind whispered through the trees.", "Time is a thief.", "The bell rang loudly.", "Time is a thief."),
+        createBridgeQuizQuestion("What is an inference?", "A directly quoted fact", "A conclusion based on evidence and reasoning", "A list of events", "A grammatical error", "A conclusion based on evidence and reasoning"),
+        createBridgeQuizQuestion("Which word is closest in meaning to 'reluctant'?", "Eager", "Unwilling", "Certain", "Cheerful", "Unwilling"),
+        createBridgeQuizQuestion("What is the purpose of a rhetorical question?", "To request factual information only", "To make the reader think or emphasise a point", "To provide a definition", "To introduce dialogue", "To make the reader think or emphasise a point"),
+        createBridgeQuizQuestion("Which is an example of alliteration?", "The stars shone brightly.", "Wild winds whipped the water.", "The sky was dark.", "She ran quickly.", "Wild winds whipped the water."),
+        createBridgeQuizQuestion("What does a writer's tone refer to?", "The length of the text", "The writer's attitude towards the subject", "The number of paragraphs", "The text's publication date", "The writer's attitude towards the subject"),
+        createBridgeQuizQuestion("Which punctuation mark can indicate omitted words in a quotation?", "Colon", "Ellipsis", "Semicolon", "Hyphen", "Ellipsis"),
+        createBridgeQuizQuestion("What is the function of a topic sentence?", "To introduce the main idea of a paragraph", "To provide the bibliography", "To repeat the conclusion", "To change the tense", "To introduce the main idea of a paragraph")
+    ],
+
+    "English as a Second Language (ESL)": [
+        createBridgeQuizQuestion("Choose the correct sentence.", "She go to school every day.", "She goes to school every day.", "She going to school every day.", "She gone to school every day.", "She goes to school every day."),
+        createBridgeQuizQuestion("Choose the correct article: I saw ___ elephant.", "a", "an", "the a", "no article", "an"),
+        createBridgeQuizQuestion("Which word is closest in meaning to 'rapid'?", "Slow", "Quick", "Quiet", "Weak", "Quick"),
+        createBridgeQuizQuestion("Complete: If it rains, we ___ indoors.", "stay", "stayed", "will stay", "staying", "will stay"),
+        createBridgeQuizQuestion("Which sentence is in the past tense?", "They play football.", "They are playing football.", "They played football.", "They will play football.", "They played football."),
+        createBridgeQuizQuestion("Choose the correct preposition: She is interested ___ music.", "on", "at", "in", "for", "in"),
+        createBridgeQuizQuestion("What is the opposite of 'generous'?", "Kind", "Selfish", "Helpful", "Polite", "Selfish"),
+        createBridgeQuizQuestion("Which phrase is most suitable for a formal email?", "Hey there!", "What's up?", "Dear Sir or Madam,", "See ya!", "Dear Sir or Madam,"),
+        createBridgeQuizQuestion("Choose the correct comparative form of 'good'.", "Gooder", "More good", "Better", "Best", "Better"),
+        createBridgeQuizQuestion("What is the purpose of a summary?", "To copy every sentence", "To present the main points briefly", "To add unrelated opinions", "To introduce new characters", "To present the main points briefly")
+    ],
+
+    "Psychology": [
+        createBridgeQuizQuestion("What is psychology primarily the study of?", "The human body only", "The mind and behaviour", "Chemical reactions", "The history of countries", "The mind and behaviour"),
+        createBridgeQuizQuestion("Which method involves observing behaviour in a controlled setting?", "Laboratory experiment", "Case study only", "Questionnaire only", "Naturalistic observation", "Laboratory experiment"),
+        createBridgeQuizQuestion("What is a hypothesis?", "A proven fact", "A testable prediction", "A personal opinion that cannot be tested", "A research conclusion", "A testable prediction"),
+        createBridgeQuizQuestion("Which is an example of an independent variable?", "The result being measured", "The variable deliberately changed by the researcher", "A participant's final score", "The research conclusion", "The variable deliberately changed by the researcher"),
+        createBridgeQuizQuestion("What is memory?", "The ability to store and retrieve information", "The ability to digest food", "A type of reflex", "A physical measurement", "The ability to store and retrieve information"),
+        createBridgeQuizQuestion("What is a questionnaire?", "A set of written questions used to collect data", "A medical treatment", "A type of brain scan", "A controlled environment", "A set of written questions used to collect data"),
+        createBridgeQuizQuestion("What does reliability mean in research?", "The study is expensive", "The findings are consistent when repeated", "The sample is always large", "The researcher agrees with the result", "The findings are consistent when repeated"),
+        createBridgeQuizQuestion("Which is an example of social influence?", "A person changing an opinion due to group pressure", "A person digesting food", "A person growing taller", "A reflex action", "A person changing an opinion due to group pressure"),
+        createBridgeQuizQuestion("What is a sample in psychological research?", "The entire population", "The group of participants selected for a study", "The researcher's hypothesis", "The final conclusion", "The group of participants selected for a study"),
+        createBridgeQuizQuestion("Why is informed consent important?", "It guarantees a particular result", "It ensures participants agree after receiving relevant information", "It removes the need for privacy", "It makes experiments shorter", "It ensures participants agree after receiving relevant information")
+    ]
+
+});
+Object.assign(quizDatabase["AS Level"], {
+
+    "Hindi Language": [
+        createBridgeQuizQuestion("Which is the correct meaning of 'स्वतंत्रता'?", "Equality", "Freedom", "Justice", "Peace", "Freedom"),
+        createBridgeQuizQuestion("Which word is an antonym of 'सफलता'?", "उन्नति", "विजय", "असफलता", "प्रगति", "असफलता"),
+        createBridgeQuizQuestion("What is the main purpose of an editorial?", "To entertain with fiction", "To express and discuss an opinion on an issue", "To list vocabulary", "To describe a character", "To express and discuss an opinion on an issue"),
+        createBridgeQuizQuestion("Which feature is most important in a formal letter?", "Slang expressions", "A suitable greeting and formal tone", "Unrelated personal stories", "Emojis", "A suitable greeting and formal tone"),
+        createBridgeQuizQuestion("Which word is a conjunction?", "सुंदर", "लेकिन", "विद्यालय", "चलना", "लेकिन"),
+        createBridgeQuizQuestion("What does 'समाचार' mean?", "Story", "News", "Poem", "Debate", "News"),
+        createBridgeQuizQuestion("Which is an example of a persuasive technique?", "Presenting reasons and evidence", "Repeating unrelated words", "Avoiding a clear argument", "Using random details", "Presenting reasons and evidence"),
+        createBridgeQuizQuestion("What is the purpose of a conclusion in an essay?", "To introduce a new unrelated topic", "To summarise the main argument", "To list the title again", "To begin the introduction", "To summarise the main argument"),
+        createBridgeQuizQuestion("Which register is most appropriate for a speech at a formal event?", "Informal slang", "Formal and respectful language", "Text-message abbreviations", "Unclear expressions", "Formal and respectful language"),
+        createBridgeQuizQuestion("What does 'पर्यायवाची' refer to?", "Antonym", "Synonym", "Verb", "Pronoun", "Synonym")
+    ],
+
+    "Hindi Literature": [
+        createBridgeQuizQuestion("What is the central idea of a literary text called?", "Theme", "Rhyme", "Dialogue", "Setting", "Theme"),
+        createBridgeQuizQuestion("Which literary device compares two things using 'जैसे' or 'मानो'?", "रूपक", "उपमा", "अनुप्रास", "मानवीकरण", "उपमा"),
+        createBridgeQuizQuestion("Who is the narrator?", "The person or voice telling the story", "The publisher", "The reader", "The illustrator", "The person or voice telling the story"),
+        createBridgeQuizQuestion("What is संवाद in literature?", "Description", "Dialogue", "Setting", "Conflict", "Dialogue"),
+        createBridgeQuizQuestion("What is the setting of a story?", "Its main message", "The time and place of events", "The writer's biography", "The final sentence", "The time and place of events"),
+        createBridgeQuizQuestion("What is मानवीकरण?", "Giving human qualities to non-human things", "Repeating vowel sounds", "Comparing using 'जैसे'", "Exaggerating an event", "Giving human qualities to non-human things"),
+        createBridgeQuizQuestion("What is the climax of a story?", "The opening description", "The point of greatest tension", "The list of characters", "The author's introduction", "The point of greatest tension"),
+        createBridgeQuizQuestion("What does चरित्र-चित्रण mean?", "Characterisation", "Translation", "Rhythm", "Plot summary", "Characterisation"),
+        createBridgeQuizQuestion("What is the purpose of imagery in poetry?", "To create vivid mental pictures or sensory impressions", "To provide a bibliography", "To remove emotion", "To list historical dates", "To create vivid mental pictures or sensory impressions"),
+        createBridgeQuizQuestion("What is व्यंग्य?", "Satire", "Dialogue", "Setting", "Biography", "Satire")
+    ],
+
+    "French Language": [
+        createBridgeQuizQuestion("Choose the correct form: Si j'avais le temps, je ___ voyager.", "vais", "voyagerai", "voyagerais", "voyagé", "voyagerais"),
+        createBridgeQuizQuestion("Which tense is used in 'J'ai fini mes devoirs'?", "Présent", "Passé composé", "Imparfait", "Futur simple", "Passé composé"),
+        createBridgeQuizQuestion("What does 'bien que' usually introduce?", "A cause", "A concession", "A time expression", "A question", "A concession"),
+        createBridgeQuizQuestion("Choose the correct agreement: Elles sont ___.", "parti", "partis", "partie", "parties", "parties"),
+        createBridgeQuizQuestion("What does 'pourtant' mean?", "Therefore", "However", "Because", "Soon", "However"),
+        createBridgeQuizQuestion("Which phrase expresses an opinion?", "Il est midi.", "À mon avis,", "Je m'appelle", "Il pleut.", "À mon avis,"),
+        createBridgeQuizQuestion("Choose the correct relative pronoun: Le livre ___ j'ai lu est intéressant.", "qui", "que", "où", "dont", "que"),
+        createBridgeQuizQuestion("What is the French word for 'environment'?", "L'environnement", "Le gouvernement", "L'événement", "L'enseignement", "L'environnement"),
+        createBridgeQuizQuestion("Which tense is commonly used to describe habitual past actions?", "Futur simple", "Imparfait", "Conditionnel", "Passé récent", "Imparfait"),
+        createBridgeQuizQuestion("What does 'il faut que' require in standard French grammar?", "Infinitive only", "Subjunctive", "Past participle only", "Future perfect", "Subjunctive")
+    ],
+
+    "English Language": [
+        createBridgeQuizQuestion("What is a discourse marker?", "A word or phrase that organises ideas and connects parts of a text", "A spelling mistake", "A type of metaphor", "A character description", "A word or phrase that organises ideas and connects parts of a text"),
+        createBridgeQuizQuestion("What does register refer to?", "The level of formality used in language", "The number of pages", "The writer's handwriting", "The font size", "The level of formality used in language"),
+        createBridgeQuizQuestion("Which is an example of a neologism?", "A newly created word", "An old-fashioned word", "A punctuation mark", "A standard abbreviation only", "A newly created word"),
+        createBridgeQuizQuestion("What is the purpose of code-switching?", "To change between languages or language varieties", "To remove all verbs", "To make every sentence formal", "To correct punctuation", "To change between languages or language varieties"),
+        createBridgeQuizQuestion("What is pragmatics concerned with?", "Meaning in context and language use", "Spelling rules only", "The history of printing", "Sentence length only", "Meaning in context and language use"),
+        createBridgeQuizQuestion("What is an idiolect?", "An individual's distinctive way of using language", "A national language", "A formal speech", "A type of punctuation", "An individual's distinctive way of using language"),
+        createBridgeQuizQuestion("Which feature is typical of spontaneous spoken language?", "Carefully edited paragraphs", "Fillers and repetitions", "A bibliography", "Footnotes", "Fillers and repetitions"),
+        createBridgeQuizQuestion("What is a semantic field?", "A group of words related by meaning", "A list of punctuation marks", "A set of unrelated sounds", "A type of sentence structure", "A group of words related by meaning"),
+        createBridgeQuizQuestion("What does audience mean in language analysis?", "The intended readers or listeners", "The writer's birthplace", "The text's word count", "The publication price", "The intended readers or listeners"),
+        createBridgeQuizQuestion("What is the purpose of an imperative?", "To give a command or instruction", "To ask a question", "To describe a past event", "To express uncertainty only", "To give a command or instruction")
+    ],
+
+    "English General Paper": [
+        createBridgeQuizQuestion("What is a thesis statement?", "The central argument of an essay", "A list of references", "A concluding quotation only", "The essay title", "The central argument of an essay"),
+        createBridgeQuizQuestion("What does evaluating an argument involve?", "Repeating it", "Judging its strengths and weaknesses", "Ignoring its evidence", "Changing its topic", "Judging its strengths and weaknesses"),
+        createBridgeQuizQuestion("Which source is generally most suitable for supporting a factual claim?", "An anonymous social media comment", "A relevant, credible research report", "An unsourced rumour", "A fictional story", "A relevant, credible research report"),
+        createBridgeQuizQuestion("What is a counterargument?", "An opposing viewpoint", "A repeated introduction", "A list of examples", "A summary of the title", "An opposing viewpoint"),
+        createBridgeQuizQuestion("What is the purpose of a balanced essay?", "To consider different perspectives fairly", "To support only one side without evidence", "To avoid reaching any conclusion", "To include unrelated facts", "To consider different perspectives fairly"),
+        createBridgeQuizQuestion("Which is an example of a global issue?", "One person's daily timetable", "Climate change", "A classroom seating plan", "A single household shopping list", "Climate change"),
+        createBridgeQuizQuestion("What does 'bias' mean?", "A completely neutral viewpoint", "A tendency to favour one perspective", "A verified statistic", "A research method", "A tendency to favour one perspective"),
+        createBridgeQuizQuestion("What is the role of evidence in an argument?", "To support claims", "To replace the introduction", "To make the essay longer without purpose", "To introduce unrelated topics", "To support claims"),
+        createBridgeQuizQuestion("Which approach best strengthens a conclusion?", "Introducing several new arguments", "Returning to the question and drawing together key points", "Repeating the first sentence word for word", "Adding unsupported statistics", "Returning to the question and drawing together key points"),
+        createBridgeQuizQuestion("What is a stakeholder?", "A person or group affected by an issue or decision", "A type of essay structure", "A research instrument", "A literary character", "A person or group affected by an issue or decision")
+    ],
+
+    "Psychology": [
+        createBridgeQuizQuestion("What is the aim of random allocation?", "To place participants into groups by chance", "To select only the highest-scoring participants", "To remove the control group", "To guarantee a significant result", "To place participants into groups by chance"),
+        createBridgeQuizQuestion("What is an operationalised variable?", "A variable defined in a measurable way", "A variable that cannot be studied", "A researcher's personal opinion", "A participant's background", "A variable defined in a measurable way"),
+        createBridgeQuizQuestion("What is the placebo effect?", "A response caused by expectations rather than an active treatment", "A type of sampling", "A form of observational learning", "A memory failure", "A response caused by expectations rather than an active treatment"),
+        createBridgeQuizQuestion("What is a longitudinal study?", "A study conducted at one moment only", "A study following participants over time", "A study with no participants", "A study using fictional data", "A study following participants over time"),
+        createBridgeQuizQuestion("What does validity refer to?", "Whether a study measures what it intends to measure", "Whether a study is inexpensive", "Whether every participant agrees", "Whether results are always identical", "Whether a study measures what it intends to measure"),
+        createBridgeQuizQuestion("What is a confounding variable?", "An unwanted variable that may affect the results", "The variable deliberately manipulated", "The final research report", "A type of consent form", "An unwanted variable that may affect the results"),
+        createBridgeQuizQuestion("What is conformity?", "Changing behaviour or beliefs to align with a group", "Remembering a list of words", "Solving a mathematical problem", "Avoiding all social contact", "Changing behaviour or beliefs to align with a group"),
+        createBridgeQuizQuestion("What is the working memory model concerned with?", "How information is temporarily processed and held", "How bones grow", "How hormones are produced", "How language changes over centuries", "How information is temporarily processed and held"),
+        createBridgeQuizQuestion("What is a meta-analysis?", "A statistical combination of findings from multiple studies", "An interview with one participant", "A single case study", "A method of random allocation", "A statistical combination of findings from multiple studies"),
+        createBridgeQuizQuestion("Why is a debrief important?", "To explain the study and address participants' questions afterwards", "To hide the study's purpose permanently", "To select the control group", "To change the hypothesis", "To explain the study and address participants' questions afterwards")
+    ]
+
+});
+Object.assign(quizDatabase["A Level"], {
+
+    "Hindi": [
+        createBridgeQuizQuestion("What is the primary purpose of आलोचनात्मक लेखन?", "To describe without analysis", "To analyse and evaluate ideas", "To copy information", "To list vocabulary", "To analyse and evaluate ideas"),
+        createBridgeQuizQuestion("Which figure of speech involves deliberate exaggeration?", "उपमा", "अतिशयोक्ति", "अनुप्रास", "मानवीकरण", "अतिशयोक्ति"),
+        createBridgeQuizQuestion("What is the meaning of 'लोकतंत्र'?", "Monarchy", "Democracy", "Dictatorship", "Colonialism", "Democracy"),
+        createBridgeQuizQuestion("Which feature is essential in a persuasive article?", "A clear argument supported by evidence", "Unrelated descriptions", "Only rhetorical questions", "No conclusion", "A clear argument supported by evidence"),
+        createBridgeQuizQuestion("What is 'अलंकार' in literary studies?", "A literary figure or ornament of expression", "A chapter heading", "A type of biography", "A prose paragraph", "A literary figure or ornament of expression"),
+        createBridgeQuizQuestion("Which word means 'contradiction'?", "सहमति", "विरोधाभास", "सहयोग", "समर्थन", "विरोधाभास"),
+        createBridgeQuizQuestion("What is the purpose of a literary criticism?", "To evaluate a literary work using analysis", "To rewrite the entire story", "To list the author's dates only", "To translate every word", "To evaluate a literary work using analysis"),
+        createBridgeQuizQuestion("What does 'संदर्भ' mean?", "Context", "Character", "Conflict", "Conclusion", "Context"),
+        createBridgeQuizQuestion("Which approach is most suitable for comparing two texts?", "Discussing only their titles", "Examining similarities and differences with evidence", "Summarising one text only", "Ignoring their themes", "Examining similarities and differences with evidence"),
+        createBridgeQuizQuestion("What is the role of a उपसंहार in a written argument?", "To introduce an unrelated issue", "To bring the discussion to a conclusion", "To provide the title", "To list vocabulary", "To bring the discussion to a conclusion")
+    ],
+
+    "French Language": [
+        createBridgeQuizQuestion("Choose the correct form: Il est essentiel que vous ___ à l'heure.", "êtes", "soyez", "étiez", "serez", "soyez"),
+        createBridgeQuizQuestion("Which tense is used in 'Elle venait souvent nous voir'?", "Passé composé", "Imparfait", "Futur simple", "Plus-que-parfait", "Imparfait"),
+        createBridgeQuizQuestion("What does 'quoique' mean?", "Although", "Therefore", "Because", "Meanwhile", "Although"),
+        createBridgeQuizQuestion("Choose the correct pronoun: C'est un sujet ___ je m'intéresse.", "qui", "que", "auquel", "où", "auquel"),
+        createBridgeQuizQuestion("Which phrase expresses a hypothetical situation?", "Il est certain que", "Si j'étais riche,", "Je sais que", "Il faut que", "Si j'étais riche,"),
+        createBridgeQuizQuestion("What does 'néanmoins' mean?", "Nevertheless", "Immediately", "Usually", "Especially", "Nevertheless"),
+        createBridgeQuizQuestion("Which form is the correct passive construction?", "Le livre lit par Marie.", "Le livre est lu par Marie.", "Le livre a lire Marie.", "Le livre lisant Marie.", "Le livre est lu par Marie."),
+        createBridgeQuizQuestion("Choose the correct agreement: Les lettres que j'ai ___ sont longues.", "écrit", "écrite", "écrits", "écrites", "écrites"),
+        createBridgeQuizQuestion("What is the purpose of the conditional mood?", "To express possibility, politeness or hypothetical situations", "To describe only completed past actions", "To give direct commands only", "To name objects", "To express possibility, politeness or hypothetical situations"),
+        createBridgeQuizQuestion("Which phrase introduces a contrasting argument?", "De plus", "En revanche", "Par conséquent", "Par exemple", "En revanche")
+    ],
+
+    "English Language": [
+        createBridgeQuizQuestion("What is sociolect?", "Language associated with a particular social group", "Language used only in poetry", "An individual's handwriting", "A type of punctuation", "Language associated with a particular social group"),
+        createBridgeQuizQuestion("What is the purpose of a corpus in language study?", "To provide a collection of real language data", "To list fictional characters", "To teach spelling only", "To replace all interviews", "To provide a collection of real language data"),
+        createBridgeQuizQuestion("What is accommodation in communication?", "Adjusting language towards or away from another speaker's style", "Avoiding communication", "Using only written language", "Repeating every sentence", "Adjusting language towards or away from another speaker's style"),
+        createBridgeQuizQuestion("What does diachronic language study examine?", "Language change over time", "Language in one conversation only", "The physical structure of the mouth", "A speaker's handwriting", "Language change over time"),
+        createBridgeQuizQuestion("What is an adjacency pair?", "A linked pair of conversational turns, such as question and answer", "Two unrelated paragraphs", "Two rhyming words", "A pair of synonyms", "A linked pair of conversational turns, such as question and answer"),
+        createBridgeQuizQuestion("What is a presupposition?", "An assumption treated as already accepted in an utterance", "A spelling rule", "A type of rhyme", "A sentence without a verb", "An assumption treated as already accepted in an utterance"),
+        createBridgeQuizQuestion("What does lexical choice refer to?", "The selection of vocabulary", "The arrangement of pages", "The use of punctuation only", "The speed of speech", "The selection of vocabulary"),
+        createBridgeQuizQuestion("What is a morpheme?", "The smallest unit of language carrying meaning or grammatical function", "A complete paragraph", "A type of accent", "A speech error", "The smallest unit of language carrying meaning or grammatical function"),
+        createBridgeQuizQuestion("What is the purpose of turn-taking in conversation?", "To organise who speaks and when", "To remove all pauses", "To make every speaker agree", "To avoid responding", "To organise who speaks and when"),
+        createBridgeQuizQuestion("What is semantic change?", "A change in the meaning of a word over time", "A change in spelling only", "A change in font", "A change in sentence length", "A change in the meaning of a word over time")
+    ],
+
+    "Psychology": [
+        createBridgeQuizQuestion("What is a Type I error in statistical testing?", "Rejecting a true null hypothesis", "Failing to reject a false null hypothesis", "Using an incorrect sample size", "Repeating an experiment", "Rejecting a true null hypothesis"),
+        createBridgeQuizQuestion("What is a Type II error?", "Rejecting a true null hypothesis", "Failing to reject a false null hypothesis", "Proving the alternative hypothesis", "Using random allocation", "Failing to reject a false null hypothesis"),
+        createBridgeQuizQuestion("What is the purpose of a double-blind procedure?", "To prevent both participants and relevant researchers from knowing group allocation", "To increase participant numbers", "To remove the need for consent", "To guarantee significant findings", "To prevent both participants and relevant researchers from knowing group allocation"),
+        createBridgeQuizQuestion("What is a standard deviation?", "A measure of how spread out data values are", "The middle score in a dataset", "The most frequent score", "The total number of participants", "A measure of how spread out data values are"),
+        createBridgeQuizQuestion("What is neuroplasticity?", "The brain's ability to change and adapt", "The inability to form memories", "A type of sampling", "The process of digestion", "The brain's ability to change and adapt"),
+        createBridgeQuizQuestion("What is cognitive dissonance?", "Discomfort arising from conflicting beliefs or behaviour", "A type of long-term memory", "A physical reflex", "A research sampling method", "Discomfort arising from conflicting beliefs or behaviour"),
+        createBridgeQuizQuestion("What is a longitudinal design particularly useful for studying?", "Changes in the same participants over time", "Differences between unrelated groups at one moment only", "A single reaction in a laboratory", "The accuracy of a questionnaire only", "Changes in the same participants over time"),
+        createBridgeQuizQuestion("What does ecological validity refer to?", "How well findings reflect real-life settings and behaviour", "Whether a study uses expensive equipment", "Whether results are statistically significant", "Whether participants know the researcher", "How well findings reflect real-life settings and behaviour"),
+        createBridgeQuizQuestion("What is a meta-cognitive process?", "Thinking about and monitoring one's own thinking", "An involuntary reflex", "A type of social conformity", "A physical growth process", "Thinking about and monitoring one's own thinking"),
+        createBridgeQuizQuestion("Why is replication important in psychology?", "It helps assess whether findings can be reproduced", "It guarantees every hypothesis is correct", "It removes the need for analysis", "It ensures all participants behave identically", "It helps assess whether findings can be reproduced")
+    ]
+
+});

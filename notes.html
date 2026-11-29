@@ -47,6 +47,13 @@
 
         const outline =
             notesOutlineDatabase[grade]?.[notesSubject]?.[chapter];
+            console.log("GRADE:", grade);
+console.log("SUBJECT:", subject);
+console.log("CHAPTER:", chapter);
+console.log("NOTES SUBJECT:", notesSubject);
+console.log("AVAILABLE GRADES:", Object.keys(notesOutlineDatabase));
+console.log("AVAILABLE SUBJECTS:", Object.keys(notesOutlineDatabase["IGCSE"]));
+console.log("PSYCHOLOGY CHAPTERS:", Object.keys(notesOutlineDatabase["IGCSE"]?.["Psychology"] || {}));
 
         const notesContent =
             document.getElementById("notes-content");

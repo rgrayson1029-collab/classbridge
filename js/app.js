@@ -11,13 +11,37 @@ if (signupForm) {
         const name = document.getElementById("student-name").value.trim();
         const email = document.getElementById("student-email").value.trim();
 
+        // SAVE STUDENT DETAILS
         localStorage.setItem("studentName", name);
         localStorage.setItem("studentEmail", email);
+        localStorage.setItem(
+            "studentPassword",
+            document.getElementById("student-password").value
+        );
 
         window.location.href = "customise.html";
     });
 }
+// LOGIN
+const loginForm = document.getElementById("login-form");
 
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        const savedEmail = localStorage.getItem("studentEmail");
+        const savedPassword = localStorage.getItem("studentPassword");
+
+        if (email === savedEmail && password === savedPassword) {
+            window.location.href = "index.html";
+        } else {
+            alert("Incorrect email or password. Please try again.");
+        }
+    });
+}
 
 // ======================================
 // CAMBRIDGE SUBJECT DATABASE

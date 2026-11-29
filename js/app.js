@@ -403,100 +403,195 @@ function openSubject(subjectName) {
 // SUBJECT-SPECIFIC FLASHCARDS
 
 const flashcardDatabase = {
-    "IGCSE": {
-        "Physics": [
-            { question: "What is speed?", answer: "Distance travelled per unit time." },
-            { question: "What is acceleration?", answer: "Rate of change of velocity." }
-        ],
-        "Chemistry": [
-            { question: "What is an isotope?", answer: "Atoms with the same proton number but different neutron numbers." },
-            { question: "What is oxidation?", answer: "Loss of electrons." }
-        ],
-        "Biology": [
-            { question: "What is osmosis?", answer: "Net movement of water through a partially permeable membrane." },
-            { question: "Where does photosynthesis occur?", answer: "In the chloroplasts." }
-        ],
-        "Accounting": [
-            { question: "What is an asset?", answer: "A resource owned or controlled by a business." },
-            { question: "What is a liability?", answer: "An amount owed by a business." }
-        ],
-        "Economics": [
-            { question: "What is opportunity cost?", answer: "The next best alternative forgone." },
-            { question: "What is demand?", answer: "Willingness and ability to buy a product." }
-        ],
-        "Business Studies": [
-            { question: "What is a stakeholder?", answer: "A person or group affected by a business." },
-            { question: "What is market research?", answer: "Collecting information about a market." }
-        ],
-        "Mathematics": [
-            { question: "What is a prime number?", answer: "A number with exactly two factors." },
-            { question: "What is the gradient formula?", answer: "Change in y divided by change in x." }
-        ]
-    },
+   
+"IGCSE": {
+    "Physics": [
+        { question: "What is speed?", answer: "Distance travelled per unit time." },
+        { question: "What is acceleration?", answer: "Rate of change of velocity." }
+    ],
 
-    "AS Level": {
-        "Physics": [
-            { question: "What is electric field strength?", answer: "Force per unit positive charge." },
-            { question: "What is momentum?", answer: "Mass multiplied by velocity." }
-        ],
-        "Chemistry": [
-            { question: "What is enthalpy change?", answer: "Heat energy change at constant pressure." },
-            { question: "What is a nucleophile?", answer: "An electron-pair donor." }
-        ],
-        "Biology": [
-            { question: "What is competitive inhibition?", answer: "An inhibitor competes with the substrate for the active site." },
-            { question: "What is transcription?", answer: "Production of mRNA from a DNA template." }
-        ],
-        "Accounting": [
-            { question: "What is depreciation?", answer: "The reduction in value of a non-current asset over time." },
-            { question: "What is a trial balance?", answer: "A list of ledger balances used to check arithmetic accuracy." }
-        ],
-        "Economics": [
-            { question: "What is price elasticity of demand?", answer: "Responsiveness of demand to a change in price." },
-            { question: "What is inflation?", answer: "A sustained increase in the general price level." }
-        ],
-        "Business Studies": [
-            { question: "What is a stakeholder?", answer: "An individual or group with an interest in a business." },
-            { question: "What is market segmentation?", answer: "Dividing a market into groups of customers." }
-        ],
-        "Mathematics": [
-            { question: "What is differentiation?", answer: "Finding the rate of change of a function." },
-            { question: "What is integration?", answer: "Finding the integral of a function." }
-        ]
-    },
+    "Chemistry": [
+        { question: "What is an isotope?", answer: "Atoms with the same proton number but different neutron numbers." },
+        { question: "What is oxidation?", answer: "Loss of electrons." }
+    ],
 
-    "A Level": {
-        "Physics": [
-            { question: "What is gravitational potential?", answer: "Work done per unit mass bringing it from infinity." },
-            { question: "What is capacitance?", answer: "Charge stored per unit potential difference." }
-        ],
-        "Chemistry": [
-            { question: "What is a buffer solution?", answer: "A solution that resists changes in pH." },
-            { question: "What is a ligand?", answer: "A species that donates a lone pair to a central metal ion." }
-        ],
-        "Biology": [
-            { question: "What is the Calvin cycle?", answer: "The light-independent stage of photosynthesis." },
-            { question: "What is genetic drift?", answer: "A random change in allele frequencies." }
-        ],
-        "Accounting": [
-            { question: "What is a variance?", answer: "The difference between a budgeted and actual figure." },
-            { question: "What is marginal costing?", answer: "A costing method using variable costs." }
-        ],
-        "Economics": [
-            { question: "What is a negative externality?", answer: "A cost imposed on a third party." },
-            { question: "What is monetary policy?", answer: "Central bank actions affecting money supply and interest rates." }
-        ],
-        "Business Studies": [
-            { question: "What is a lean production?", answer: "Reducing waste while maintaining productivity." },
-            { question: "What is organisational culture?", answer: "The shared values and beliefs within an organisation." }
-        ],
-        "Mathematics": [
-            { question: "What is a stationary point?", answer: "A point where the derivative is zero." },
-            { question: "What is a differential equation?", answer: "An equation involving a function and its derivatives." }
-        ]
-    }
+    "Biology": [
+        { question: "What is osmosis?", answer: "Net movement of water through a partially permeable membrane." },
+        { question: "Where does photosynthesis occur?", answer: "In the chloroplasts." }
+    ],
+
+    "Accounting": [
+        { question: "What is an asset?", answer: "A resource owned or controlled by a business." },
+        { question: "What is a liability?", answer: "An amount owed by a business." }
+    ],
+
+    "Economics": [
+        { question: "What is opportunity cost?", answer: "The next best alternative forgone." },
+        { question: "What is demand?", answer: "Willingness and ability to buy a product." }
+    ],
+
+    "Business Studies": [
+        { question: "What is a stakeholder?", answer: "A person or group affected by a business." },
+        { question: "What is market research?", answer: "Collecting information about a market." }
+    ],
+
+    "Mathematics": [
+        { question: "What is a prime number?", answer: "A number with exactly two factors." },
+        { question: "What is the gradient formula?", answer: "Change in y divided by change in x." }
+    ],
+
+    "Hindi as a Second Language": [
+        { question: "What is a formal letter?", answer: "A letter written using polite and professional language." },
+        { question: "What is a comprehension exercise?", answer: "Answering questions based on a given passage." }
+    ],
+
+    "French – Foreign Language": [
+        { question: "What does 'Bonjour' mean?", answer: "Hello or good morning." },
+        { question: "What is the French present tense called?", answer: "Le présent." }
+    ],
+
+    "First Language English (FLE)": [
+        { question: "What is an inference?", answer: "A conclusion drawn from clues in a text." },
+        { question: "What is imagery?", answer: "Descriptive language that creates sensory impressions." }
+    ],
+
+    "English as a Second Language (ESL)": [
+        { question: "What is skimming?", answer: "Reading quickly to understand the main ideas." },
+        { question: "What is scanning?", answer: "Reading quickly to locate specific information." }
+    ],
+
+    "Psychology": [
+        { question: "What is psychology?", answer: "The scientific study of mind and behaviour." },
+        { question: "What is an experiment?", answer: "A research method used to test a hypothesis." }
+    ]
+},
+   
+"AS Level": {
+    "Physics": [
+        { question: "What is electric field strength?", answer: "Force per unit positive charge." },
+        { question: "What is momentum?", answer: "Mass multiplied by velocity." }
+    ],
+
+    "Chemistry": [
+        { question: "What is enthalpy change?", answer: "Heat energy change at constant pressure." },
+        { question: "What is a nucleophile?", answer: "An electron-pair donor." }
+    ],
+
+    "Biology": [
+        { question: "What is competitive inhibition?", answer: "An inhibitor competes with the substrate for the active site." },
+        { question: "What is transcription?", answer: "Production of mRNA from a DNA template." }
+    ],
+
+    "Accounting": [
+        { question: "What is depreciation?", answer: "The reduction in value of a non-current asset over time." },
+        { question: "What is a trial balance?", answer: "A list of ledger balances used to check arithmetic accuracy." }
+    ],
+
+    "Economics": [
+        { question: "What is price elasticity of demand?", answer: "Responsiveness of demand to a change in price." },
+        { question: "What is inflation?", answer: "A sustained increase in the general price level." }
+    ],
+
+    "Business Studies": [
+        { question: "What is a stakeholder?", answer: "An individual or group with an interest in a business." },
+        { question: "What is market segmentation?", answer: "Dividing a market into groups of customers." }
+    ],
+
+    "Mathematics": [
+        { question: "What is differentiation?", answer: "Finding the rate of change of a function." },
+        { question: "What is integration?", answer: "Finding the integral of a function." }
+    ],
+
+    "Hindi Language": [
+        { question: "What is मुहावरा (Muhavara)?", answer: "An idiomatic expression with a figurative meaning." },
+        { question: "What is संधि (Sandhi)?", answer: "The joining of sounds according to language rules." }
+    ],
+
+    "Hindi Literature": [
+        { question: "What is रस (Rasa)?", answer: "The emotional flavour or aesthetic experience of literature." },
+        { question: "What is अलंकार (Alankar)?", answer: "A literary device used to enhance expression." }
+    ],
+
+    "French Language": [
+        { question: "What is the passé composé?", answer: "A French tense used for completed past actions." },
+        { question: "What is the subjonctif?", answer: "A French mood expressing doubt, emotion or necessity." }
+    ],
+
+    "English Language": [
+        { question: "What is pragmatics?", answer: "The study of meaning in context." },
+        { question: "What is discourse?", answer: "Connected language used in communication." }
+    ],
+
+    "English General Paper": [
+        { question: "What is a counterargument?", answer: "An opposing argument that challenges a viewpoint." },
+        { question: "What is a thesis statement?", answer: "The central argument of an essay." }
+    ],
+
+    "Psychology": [
+        { question: "What is operationalisation?", answer: "Defining variables so they can be measured." },
+        { question: "What is a hypothesis?", answer: "A testable prediction about a research outcome." }
+    ]
+},
+
+
+   
+"A Level": {
+    "Physics": [
+        { question: "What is gravitational potential?", answer: "Work done per unit mass bringing it from infinity." },
+        { question: "What is capacitance?", answer: "Charge stored per unit potential difference." }
+    ],
+
+    "Chemistry": [
+        { question: "What is a buffer solution?", answer: "A solution that resists changes in pH." },
+        { question: "What is a ligand?", answer: "A species that donates a lone pair to a central metal ion." }
+    ],
+
+    "Biology": [
+        { question: "What is the Calvin cycle?", answer: "The light-independent stage of photosynthesis." },
+        { question: "What is genetic drift?", answer: "A random change in allele frequencies." }
+    ],
+
+    "Accounting": [
+        { question: "What is a variance?", answer: "The difference between a budgeted and actual figure." },
+        { question: "What is marginal costing?", answer: "A costing method using variable costs." }
+    ],
+
+    "Economics": [
+        { question: "What is a negative externality?", answer: "A cost imposed on a third party." },
+        { question: "What is monetary policy?", answer: "Central bank actions affecting money supply and interest rates." }
+    ],
+
+    "Business Studies": [
+        { question: "What is lean production?", answer: "Reducing waste while maintaining productivity." },
+        { question: "What is organisational culture?", answer: "The shared values and beliefs within an organisation." }
+    ],
+
+    "Mathematics": [
+        { question: "What is a stationary point?", answer: "A point where the derivative is zero." },
+        { question: "What is a differential equation?", answer: "An equation involving a function and its derivatives." }
+    ],
+
+    "Hindi": [
+        { question: "What is रस (Rasa)?", answer: "The emotional essence experienced by a reader." },
+        { question: "What is छंद (Chhand)?", answer: "A poetic metre or rhythmic pattern." }
+    ],
+
+    "French Language": [
+        { question: "What is the conditionnel?", answer: "A French mood used for hypothetical situations." },
+        { question: "What is the plus-que-parfait?", answer: "A tense describing an action completed before another past action." }
+    ],
+
+    "English Language": [
+        { question: "What is sociolect?", answer: "Language associated with a particular social group." },
+        { question: "What is idiolect?", answer: "An individual's distinctive way of using language." }
+    ],
+
+    "Psychology": [
+        { question: "What is neuroplasticity?", answer: "The brain's ability to change and reorganise." },
+        { question: "What is a longitudinal study?", answer: "Research that follows participants over an extended period." }
+    ]
+}
 };
-
 // ======================================
 // SUBJECT-SPECIFIC QUIZ DATABASE
 // ======================================

@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassBridge | Mark Scheme</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+   <nav class="navbar">
+    <h2>
+        <span style="color: #242424;">Class</span><span style="color: #c69a35;">Bridge</span>
+    </h2>
+    <a href="javascript:history.back()" class="main-button">Back</a>
+</nav>
+
+    <main class="notes-body">
+
+        <h1 id="chapter-title">Mark Scheme</h1>
+        <p id="chapter-subtitle" class="muted"></p>
+
+        <div id="mark-scheme-content">
+            <p>Loading mark scheme...</p>
+        </div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+    (() => {
+
+        "use strict";
+
+        // GET PAGE INFORMATION
+
+        const params = new URLSearchParams(window.location.search);
+
+        const subject = params.get("subject") || "Physics";
+        const chapter = params.get("chapter") || "";
+        const questionIndex = Number(params.get("question"));
+        const grade = params.get("grade") || "A Level";
+
+        const container =
+            document.getElementById("mark-scheme-content");
+
+        const databaseSubject =
+            subject === "Business Studies"
+                ? "Business"
+                : subject;
+
+        document.getElementById("chapter-title").textContent =
+            chapter + " — Mark Scheme";
+
+        document.getElementById("chapter-subtitle").textContent =
+            grade + " · " + subject;
+
+        // CHECK GRADE
+
+        const validGrades = [
+            "IGCSE",
+            "AS Level",
+            "A Level"
+        ];
+
+        if (!validGrades.includes(grade)) {
+
+            container.textContent = "Invalid grade selected.";
+            return;
+
+        }
+
+        // SELECT DATABASE
+
+        let questionDatabase = null;
+
+        if (grade === "IGCSE") {
+
+            questionDatabase =
+                typeof igcseTopicalQuestions !== "undefined"
+                    ? igcseTopicalQuestions
+                    : null;
+
+        } else if (grade === "AS Level") {
+
+            questionDatabase =
+                typeof asLevelTopicalQuestions !== "undefined"
+                    ? asLevelTopicalQuestions
+                    : null;
+
+        } else {
+
+            questionDatabase =
+                typeof aLevelTopicalQuestions !== "undefined"
+                    ? aLevelTopicalQuestions
+                    : null;
+
+        }
+
+        if (!questionDatabase) {
+
+            container.textContent =
+                "The question database could not be loaded.";
+
+            return;
+
+        }
+
+        // GET IGCSE TIER
+
+        let tier = "Core";
+
+        if (grade === "IGCSE") {
+
+            try {
+
+                const savedSubjects = JSON.parse(
+                    localStorage.getItem("studentSubjects") || "[]"
+                );
+
+                if (Array.isArray(savedSubjects)) {
+
+                    const selectedSubject = savedSubjects.find(
+                        item =>
+                            item &&
+                            (
+                                item.name === subject ||
+                                item.name === databaseSubject
+                            )
+                    );
+
+                    if (selectedSubject?.tier === "Extended") {
+                        tier = "Extended";
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn("Could not read IGCSE tier:", error);
+
+            }
+
+        }
+
+        // SELECT EXTENDED DATABASE
+
+        if (grade === "IGCSE" && tier === "Extended") {
+
+            questionDatabase =
+                typeof igcseExtendedTopicalQuestions !== "undefined"
+                    ? igcseExtendedTopicalQuestions
+                    : null;
+
+            if (!questionDatabase) {
+
+                container.textContent =
+                    "The IGCSE Extended database could not be loaded.";
+
+                return;
+
+            }
+
+        }
+
+        // FIND SUBJECT
+
+        const subjectNames = [
+            databaseSubject,
+            subject,
+            subject === "Accounting" ? "Accountancy" : "Accounting",
+            subject === "Accountancy" ? "Accounting" : "Accountancy"
+        ];
+
+        let subjectQuestions = null;
+        let actualSubject = databaseSubject;
+
+        for (const name of subjectNames) {
+
+            if (
+                questionDatabase[name] &&
+                typeof questionDatabase[name] === "object"
+            ) {
+
+                subjectQuestions = questionDatabase[name];
+                actualSubject = name;
+                break;
+
+            }
+
+        }
+
+        if (!subjectQuestions) {
+
+            container.textContent =
+                "No question database found for " + subject + ".";
+
+            return;
+
+        }
+
+        // GET CHAPTER QUESTIONS
+
+        const questions = subjectQuestions[chapter];
+
+        if (!Array.isArray(questions)) {
+
+            container.textContent =
+                "Questions for this chapter could not be found.";
+
+            return;
+
+        }
+
+        // CHECK QUESTION NUMBER
+
+        if (
+            !Number.isInteger(questionIndex) ||
+            questionIndex < 0 ||
+            questionIndex >= questions.length
+        ) {
+
+            container.textContent = "Mark scheme not found.";
+            return;
+
+        }
+
+        const question = questions[questionIndex];
+
+        // DISPLAY MARK SCHEME
+
+        const card = document.createElement("div");
+        card.className = "chapter-item";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            `Question ${questionIndex + 1} (${question.marks ?? "—"} marks)`;
+
+        const questionText = document.createElement("p");
+
+        questionText.textContent =
+            question.question || "Question text unavailable.";
+
+        const schemeHeading = document.createElement("h3");
+
+        schemeHeading.textContent = "Mark Scheme";
+
+        const schemeList = document.createElement("ul");
+
+        const markScheme = Array.isArray(question.markScheme)
+            ? question.markScheme
+            : [];
+
+        if (markScheme.length > 0) {
+
+            markScheme.forEach(point => {
+
+                const item = document.createElement("li");
+                item.textContent = point;
+
+                schemeList.appendChild(item);
+
+            });
+
+        } else {
+
+            const item = document.createElement("li");
+
+            item.textContent =
+                "The mark scheme for this question is being prepared.";
+
+            schemeList.appendChild(item);
+
+        }
+
+        // BACK TO QUESTIONS BUTTON
+
+        const backButton = document.createElement("button");
+
+        backButton.className = "main-button";
+        backButton.type = "button";
+        backButton.textContent = "Back to Questions";
+
+        backButton.addEventListener("click", () => {
+
+            const url = new URL(
+                "topical-questions.html",
+                window.location.href
+            );
+
+            url.searchParams.set("subject", actualSubject);
+            url.searchParams.set("chapter", chapter);
+            url.searchParams.set("grade", grade);
+
+            window.location.href = url.href;
+
+        });
+
+        card.appendChild(heading);
+        card.appendChild(questionText);
+        card.appendChild(schemeHeading);
+        card.appendChild(schemeList);
+        card.appendChild(backButton);
+
+        container.innerHTML = "";
+        container.appendChild(card);
+
+        console.log(
+            "ClassBridge mark scheme loaded successfully.",
+            {
+                grade,
+                subject: actualSubject,
+                chapter,
+                questionIndex,
+                tier
+            }
+        );
+
+    })();
+    </script>
+
+</body>
+</html>

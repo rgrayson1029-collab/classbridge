@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | ClassBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h2>ClassBridge</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="science.html">Science</a>
+        <a href="commerce.html">Commerce</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="page-content">
+    <h1>Contact & Feedback</h1>
+    <p>We value your opinion! Share your suggestions to help us improve ClassBridge.</p>
+
+    <form id="feedback-form">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea rows="5" placeholder="Write your feedback here..." required></textarea>
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <p id="feedback-message"></p>
+</main>
+
+<footer>© 2026 ClassBridge</footer>
+
+<script>
+document.getElementById("feedback-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("feedback-message").textContent =
+        "Thank you for your feedback! We appreciate it.";
+
+    this.reset();
+});
+</script>
+</body>
+</html>

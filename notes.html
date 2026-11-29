@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassBridge | Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="notes-body">
+
+    <!-- NAVBAR -->
+    <header class="notes-navbar">
+        <a href="index.html" class="notes-logo">
+            Class<span>Bridge</span>
+        </a>
+    </header>
+
+    <!-- NOTES -->
+    <main class="notes-page">
+
+        <h1 id="chapter-name">Chapter Name</h1>
+
+        <div id="notes-content" class="notes-content"></div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const grade = params.get("grade") || "IGCSE";
+        const subject = params.get("subject") || "Physics";
+        const chapter = params.get("chapter") || "Chapter Notes";
+
+        document.getElementById("chapter-name").textContent = chapter;
+
+        const notesSubject =
+            subject === "Business Studies" ? "Business" : subject;
+
+        const outline =
+            notesOutlineDatabase[grade]?.[notesSubject]?.[chapter];
+
+        const notesContent =
+            document.getElementById("notes-content");
+
+        const isCommerce = [
+            "Accounting",
+            "Economics",
+            "Business",
+            "Business Studies"
+        ].includes(subject);
+
+        if (outline) {
+
+            for (const [heading, subheadings] of Object.entries(outline)) {
+
+                const displayedNotes = subheadings.map(item => {
+
+                    if (isCommerce) {
+                        return item
+                            .replace(/<mark>\s*<b>CORE:<\/b>\s*/gi, "")
+                            .replace(/<\/mark>/gi, "")
+                            .replace(/<b>CORE:<\/b>\s*/gi, "");
+                    }
+
+                    return item;
+                });
+
+                notesContent.innerHTML += `
+                    <section class="notes-topic">
+
+                        <h2>${heading}</h2>
+
+                        <ul>
+                            ${displayedNotes.map(item => `
+                                <li>${item}</li>
+                            `).join("")}
+                        </ul>
+
+                    </section>
+                `;
+            }
+
+        } else {
+
+            notesContent.innerHTML =
+                "<p>Notes for this chapter are coming soon.</p>";
+
+        }
+    </script>
+
+</body>
+</html>

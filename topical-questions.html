@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassBridge | Topical Questions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<nav class="navbar">
+    <h2>
+        <span style="color: #242424;">Class</span><span style="color: #c69a35;">Bridge</span>
+    </h2>
+    <a href="javascript:history.back()" class="main-button">Back</a>
+</nav>
+
+    <main class="notes-body">
+
+        <h1 id="chapter-title">Topical Questions</h1>
+        <p id="chapter-subtitle" class="muted"></p>
+
+        <div id="questions-content">
+            <p>Loading questions...</p>
+        </div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+    <script>
+    (() => {
+
+        "use strict";
+
+        const params = new URLSearchParams(window.location.search);
+
+        const subject = params.get("subject") || "Physics";
+        const chapter = params.get("chapter") || "";
+        const grade = params.get("grade") || "A Level";
+
+        const container =
+            document.getElementById("questions-content");
+
+        const title =
+            document.getElementById("chapter-title");
+
+        const subtitle =
+            document.getElementById("chapter-subtitle");
+
+        title.textContent = chapter || "Topical Questions";
+
+        subtitle.textContent =
+            `${grade} · ${subject} · Practice Questions`;
+
+        // CHECK GRADE
+
+        const validGrades = [
+            "IGCSE",
+            "AS Level",
+            "A Level"
+        ];
+
+        if (!validGrades.includes(grade)) {
+            container.textContent = "Invalid grade selected.";
+            return;
+        }
+
+        // ACCESS THE DATABASES DECLARED IN APP.JS
+        // Top-level const variables are accessed by their names,
+        // not through window.
+
+        let questionDatabase = null;
+
+        try {
+
+            if (grade === "IGCSE") {
+
+                questionDatabase =
+                    typeof igcseTopicalQuestions !== "undefined"
+                        ? igcseTopicalQuestions
+                        : null;
+
+            } else if (grade === "AS Level") {
+
+                questionDatabase =
+                    typeof asLevelTopicalQuestions !== "undefined"
+                        ? asLevelTopicalQuestions
+                        : null;
+
+            } else {
+
+                questionDatabase =
+                    typeof aLevelTopicalQuestions !== "undefined"
+                        ? aLevelTopicalQuestions
+                        : null;
+
+            }
+
+        } catch (error) {
+
+            console.error("Database access error:", error);
+
+        }
+
+        if (!questionDatabase) {
+
+            container.textContent =
+                "The question database could not be loaded. Please check app.js.";
+
+            console.error(
+                "ClassBridge: Missing question database:",
+                grade
+            );
+
+            return;
+        }
+
+        // GET IGCSE TIER
+
+        let tier = "Core";
+
+        if (grade === "IGCSE") {
+
+            try {
+
+                const savedSubjects = JSON.parse(
+                    localStorage.getItem("studentSubjects") || "[]"
+                );
+
+                if (Array.isArray(savedSubjects)) {
+
+                    const selectedSubject = savedSubjects.find(
+                        item =>
+                            item &&
+                            (
+                                item.name === subject ||
+                                (
+                                    subject === "Business Studies" &&
+                                    item.name === "Business"
+                                )
+                            )
+                    );
+
+                    if (selectedSubject?.tier === "Extended") {
+                        tier = "Extended";
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Could not read IGCSE tier:",
+                    error
+                );
+
+            }
+
+        }
+
+        // SELECT EXTENDED DATABASE WHEN REQUIRED
+
+        if (grade === "IGCSE" && tier === "Extended") {
+
+            questionDatabase =
+                typeof igcseExtendedTopicalQuestions !== "undefined"
+                    ? igcseExtendedTopicalQuestions
+                    : null;
+
+            if (!questionDatabase) {
+
+                container.textContent =
+                    "The IGCSE Extended question database is unavailable.";
+
+                return;
+
+            }
+
+        }
+
+        // FIND SUBJECT
+
+        const subjectNames = [
+            subject,
+            subject === "Business Studies" ? "Business" : "Business Studies",
+            subject === "Accounting" ? "Accountancy" : "Accounting",
+            subject === "Accountancy" ? "Accounting" : "Accountancy"
+        ];
+
+        let subjectQuestions = null;
+        let databaseSubject = subject;
+
+        for (const name of subjectNames) {
+
+            if (
+                questionDatabase[name] &&
+                typeof questionDatabase[name] === "object"
+            ) {
+
+                subjectQuestions = questionDatabase[name];
+                databaseSubject = name;
+                break;
+
+            }
+
+        }
+
+        if (!subjectQuestions) {
+
+            container.textContent =
+                `No question database found for ${subject}.`;
+
+            console.error("Subject missing:", {
+                grade,
+                subject,
+                tier
+            });
+
+            return;
+
+        }
+
+        // FIND CHAPTER
+
+        const questions = subjectQuestions[chapter];
+
+        if (!Array.isArray(questions) || questions.length === 0) {
+
+            container.textContent =
+                "Questions for this chapter are being prepared.";
+
+            console.warn("No questions found:", {
+                grade,
+                subject: databaseSubject,
+                chapter,
+                tier
+            });
+
+            return;
+
+        }
+
+        // OPEN MARK SCHEME
+
+        window.openMarkScheme = function(index) {
+
+            if (
+                !Number.isInteger(index) ||
+                index < 0 ||
+                index >= questions.length
+            ) {
+                console.error("Invalid question number.");
+                return;
+            }
+
+            const url = new URL(
+                "mark-scheme.html",
+                window.location.href
+            );
+
+            url.searchParams.set("subject", databaseSubject);
+            url.searchParams.set("chapter", chapter);
+            url.searchParams.set("question", index);
+            url.searchParams.set("grade", grade);
+
+            window.location.href = url.href;
+
+        };
+
+        // DISPLAY QUESTIONS
+
+        container.innerHTML = "";
+
+        questions.forEach((q, index) => {
+
+            const card = document.createElement("div");
+            card.className = "chapter-item";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                `Question ${index + 1} (${q.marks ?? "—"} marks)`;
+
+            const questionText = document.createElement("p");
+
+            questionText.textContent =
+                q.question || "Question text unavailable.";
+
+            const button = document.createElement("button");
+
+            button.className = "main-button";
+            button.type = "button";
+            button.textContent = "View Mark Scheme";
+
+            button.addEventListener("click", () => {
+                window.openMarkScheme(index);
+            });
+
+            card.appendChild(heading);
+            card.appendChild(questionText);
+            card.appendChild(button);
+
+            container.appendChild(card);
+
+        });
+
+        console.log(
+            "ClassBridge topical questions loaded:",
+            {
+                grade,
+                subject: databaseSubject,
+                chapter,
+                tier,
+                questionCount: questions.length
+            }
+        );
+
+    })();
+    </script>
+
+</body>
+</html>

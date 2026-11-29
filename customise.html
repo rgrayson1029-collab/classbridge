@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customise Dashboard | ClassBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="welcome.html" class="logo">Class<span>Bridge</span></a>
+</nav>
+
+<main class="form-page">
+    <div class="form-card customise-card">
+
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h1>Customise your dashboard</h1>
+        <p class="muted">Choose your qualification and subjects.</p>
+
+        <form id="customise-form">
+
+            <label for="grade">Choose your qualification</label>
+            <select id="grade" required>
+                <option value="">Select your grade</option>
+                <option value="IGCSE">IGCSE</option>
+                <option value="AS Level">AS Level</option>
+                <option value="A Level">A Level</option>
+            </select>
+
+<div id="subject-area"></div>
+
+            <button type="submit" class="main-button full-button">
+                Save My Dashboard →
+            </button>
+
+        </form>
+    </div>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

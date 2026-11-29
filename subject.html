@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject | ClassBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Class<span>Bridge</span></a>
+        <a href="index.html" class="nav-link">← Dashboard</a>
+    </nav>
+
+    <main class="dashboard">
+
+        <section class="dashboard-heading">
+            <p class="eyebrow" id="subject-grade">YOUR STUDY SPACE</p>
+            <h1 id="subject-title">Subject</h1>
+            <p class="muted" id="subject-details">Your Cambridge subject area</p>
+        </section>
+
+        <section class="study-tools">
+
+            <div class="study-tool">
+                <div class="tool-icon">📖</div>
+                <h2>Notes</h2>
+                <p>Chapter notes, explanations and worked examples.</p>
+                <button class="main-button" onclick="showStudySection('notes')">
+                    Explore Notes
+                </button>
+            </div>
+
+            <div class="study-tool">
+                <div class="tool-icon">📝</div>
+                <h2>Topical Questions</h2>
+                <p>Practise questions organised by chapter.</p>
+                <button class="main-button" onclick="showStudySection('topical')">
+                    Practise Now
+                </button>
+            </div>
+
+            <div class="study-tool">
+                <div class="tool-icon">🃏</div>
+                <h2>Flashcards</h2>
+                <p>Test your memory with quick revision cards.</p>
+                <button class="main-button" onclick="showStudySection('flashcards')">
+                    Start Revising
+                </button>
+            </div>
+
+        </section>
+
+        <section id="study-content" class="study-content">
+            <h2>Choose a study option above</h2>
+            <p class="muted">Your chapters and study materials will appear here.</p>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

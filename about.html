@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | ClassBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ABOUT PAGE */
+
+        .about-body {
+            margin: 0;
+            background: linear-gradient(to bottom, #fff9ed, #f8edda, #fffdf8);
+            color: #29231d;
+            font-family: Arial, sans-serif;
+        }
+
+        .about-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 5%;
+            background: #fffaf1;
+            border-bottom: 2px solid #d6b45c;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .about-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 30px;
+            color: #29231d;
+            text-decoration: none;
+        }
+
+        .about-logo span {
+            color: #bd913c;
+        }
+
+        .about-nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .about-nav a {
+            text-decoration: none;
+            color: #382d21;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .about-nav a:hover,
+        .about-nav a.active {
+            color: #bd913c;
+        }
+
+        .about-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        /* HERO */
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .about-hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 58px;
+            color: #69451e;
+            margin: 0;
+        }
+
+        .about-hero p {
+            color: #bd913c;
+            font-family: 'DM Serif Display', serif;
+            font-size: 23px;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* INTRODUCTION */
+
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 35px;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid #ecd3a6;
+            border-radius: 22px;
+            padding: 25px 35px;
+        }
+
+        .about-intro h2,
+        .mission-section h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 29px;
+            color: #b78332;
+            margin-top: 0;
+        }
+
+        .about-intro p,
+        .mission-section p {
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .topic-intro {
+            border-left: 2px solid #d6a44b;
+            padding-left: 35px;
+        }
+
+        /* TEAM */
+
+        .team-section {
+            margin-top: 45px;
+            text-align: center;
+        }
+
+        .team-heading {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .team-heading .line {
+            height: 2px;
+            background: #d6a44b;
+            flex: 1;
+        }
+
+        .team-heading h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 43px;
+            margin: 0;
+            color: #30241a;
+        }
+
+        .team-subtitle {
+            color: #bd913c;
+            font-family: 'DM Serif Display', serif;
+            font-size: 21px;
+            font-style: italic;
+            margin: 0 0 15px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid #ead1a3;
+            border-radius: 22px;
+            padding: 20px 12px;
+            transition: 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(130, 90, 30, 0.12);
+        }
+
+        /* ILLUSTRATED AVATARS */
+
+        .avatar {
+            width: 165px;
+            height: 165px;
+            max-width: 100%;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #f4dfb8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .avatar svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .team-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 27px;
+            margin: 5px 0 10px;
+            color: #30241a;
+        }
+
+        .team-role {
+            display: inline-block;
+            background: #efd099;
+            color: #573d1b;
+            border-radius: 25px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* MISSION */
+
+        .mission-section {
+            margin-top: 38px;
+            padding: 25px 30px;
+            border: 1px solid #ead1a3;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .mission-icon {
+            font-size: 55px;
+            color: #bd913c;
+            border-right: 2px solid #d6a44b;
+            padding-right: 25px;
+        }
+
+        .mission-section h2 {
+            margin-bottom: 5px;
+        }
+
+        .mission-section p {
+            margin: 0;
+        }
+
+        /* FOOTER */
+
+        .about-footer {
+            text-align: center;
+            padding: 22px;
+            color: #80652e;
+            border-top: 1px solid #ead8b5;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-intro {
+                border-left: none;
+                border-top: 2px solid #d6a44b;
+                padding: 20px 0 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .about-header {
+                justify-content: center;
+            }
+
+            .about-nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .about-nav a {
+                font-size: 13px;
+            }
+
+            .about-hero h1 {
+                font-size: 43px;
+            }
+
+            .team-heading h2 {
+                font-size: 31px;
+            }
+
+            .team-heading {
+                gap: 12px;
+            }
+
+            .team-grid {
+                gap: 12px;
+            }
+
+            .team-card {
+                padding: 15px 8px;
+            }
+
+            .avatar {
+                width: 115px;
+                height: 115px;
+            }
+
+            .team-card h3 {
+                font-size: 22px;
+            }
+
+            .team-role {
+                font-size: 11px;
+            }
+
+            .mission-section {
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .mission-icon {
+                font-size: 35px;
+                padding-right: 12px;
+            }
+        }
+
+/* ===== ABOUT PAGE - MATCH DASHBOARD THEME ===== */
+
+.about-body {
+    background: #fffdf8;
+    color: #242424;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Header */
+.about-header {
+    background: white;
+    border-bottom: 1px solid #f0e8d8;
+}
+
+.about-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    color: #242424;
+}
+
+.about-logo span {
+    color: #c69a35;
+}
+
+/* Main heading */
+.about-hero h1 {
+    font-family: 'Poppins', sans-serif;
+    color: #242424;
+    font-weight: 800;
+}
+
+.about-hero p {
+    font-family: 'Poppins', sans-serif;
+    color: #c69a35;
+}
+
+/* Introduction section */
+.about-intro,
+.mission-section {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(198, 154, 53, 0.3);
+}
+
+.about-intro h2,
+.mission-section h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #a77d20;
+}
+
+.about-intro p,
+.mission-section p {
+    color: #555;
+}
+
+.topic-intro {
+    border-left-color: #c69a35;
+}
+
+/* Team heading */
+.team-heading h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #242424;
+    font-weight: 700;
+}
+
+.team-heading .line {
+    background: #c69a35;
+}
+
+.team-subtitle {
+    font-family: 'Poppins', sans-serif;
+    color: #c69a35;
+}
+
+/* Team cards */
+.team-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(198, 154, 53, 0.3);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.team-card h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #242424;
+    font-weight: 700;
+}
+
+.team-role {
+    background: #fff5dc;
+    color: #9b7626;
+}
+
+/* Mission */
+.mission-icon {
+    color: #c69a35;
+    border-right-color: #c69a35;
+}
+
+/* Footer */
+.about-footer {
+    background: white;
+    color: #999;
+    border-top: 1px solid #f0e8d8;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* CONTACT US */
+.contact-section {
+    max-width: 850px;
+    margin: 75px auto 60px;
+    padding: 40px 25px;
+    text-align: center;
+    background: white;
+    border: 1px solid rgba(198, 154, 53, 0.3);
+    border-radius: 18px;
+}
+
+.contact-section h2 {
+    color: #a77d20;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.contact-section p {
+    color: #555;
+    margin-bottom: 22px;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #c69a35;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-button:hover {
+    background: #a77d20;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+
+<body class="about-body">
+
+    <!-- NAVIGATION -->
+
+    <header class="about-header">
+
+        <a href="index.html" class="about-logo">
+            Class<span>Bridge</span>
+        </a>
+
+    </header>
+
+
+    <main class="about-container">
+
+        <!-- HERO -->
+
+        <section class="about-hero">
+
+            <h1>About Us</h1>
+
+            <p>Learn. Practise. Succeed.</p>
+
+        </section>
+
+
+
+        <!-- ABOUT CLASSBRIDGE -->
+
+        <section class="about-intro">
+
+            <div>
+                <h2>About ClassBridge</h2>
+
+                <p>
+                    ClassBridge is your all-in-one study hub,
+                    designed to make learning simpler, more
+                    organised and more enjoyable. We provide
+                    revision notes, topical questions and
+                    useful resources for Science and Commerce
+                    students.
+                </p>
+            </div>
+
+            <div class="topic-intro">
+
+                <h2>Our Topic – Learn Together</h2>
+
+                <p>
+                    Our project follows the theme "Learn Together",
+                    which encourages collaborative learning,
+                    peer support and academic growth.
+                    We aim to make learning more accessible
+                    through useful digital resources.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEAM SECTION -->
+
+        <section class="team-section">
+
+            <div class="team-heading">
+                <div class="line"></div>
+                <h2>Meet Our Team</h2>
+                <div class="line"></div>
+            </div>
+
+            <p class="team-subtitle">
+                The people behind ClassBridge
+            </p>
+
+
+            <div class="team-grid">
+
+
+                <!-- PARTH -->
+
+                <div class="team-card">
+
+                    <div class="avatar">
+
+                        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+
+                            <circle cx="90" cy="90" r="90" fill="#f2d5a5"/>
+
+                            <path d="M25 180 Q35 125 90 125 Q145 125 155 180" fill="#30333a"/>
+
+                            <path d="M60 130 L90 157 L120 130" fill="#e5b995"/>
+
+                            <ellipse cx="90" cy="83" rx="43" ry="51" fill="#e9b98e"/>
+
+                            <path d="M46 78 Q38 19 92 25 Q145 18 135 83 L122 57 Q100 74 66 57 L54 91Z" fill="#30231f"/>
+
+                            <path d="M52 58 Q66 17 110 29 Q135 35 139 63 Q112 48 91 49 Q65 45 52 58" fill="#30231f"/>
+
+                            <ellipse cx="74" cy="85" rx="4" ry="5" fill="#29221d"/>
+                            <ellipse cx="106" cy="85" rx="4" ry="5" fill="#29221d"/>
+
+                            <path d="M79 108 Q90 117 102 108" stroke="#8d5142" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Parth</h3>
+
+                    <span class="team-role">Team Lead</span>
+
+                </div>
+
+
+                <!-- AARIZ -->
+
+                <div class="team-card">
+
+                    <div class="avatar">
+
+                        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+
+                            <circle cx="90" cy="90" r="90" fill="#efd7aa"/>
+
+                            <path d="M22 180 Q35 125 90 125 Q145 125 158 180" fill="#77777a"/>
+
+                            <path d="M60 130 L90 155 L120 130" fill="#d7a77e"/>
+
+                            <ellipse cx="90" cy="83" rx="43" ry="51" fill="#e5b68c"/>
+
+                            <path d="M47 78 Q38 20 91 24 Q144 18 135 80 L124 56 Q100 71 67 57 L54 89Z" fill="#29201e"/>
+
+                            <path d="M53 57 Q72 20 112 30 Q133 37 138 63 Q111 47 89 49 Q66 45 53 57" fill="#29201e"/>
+
+                            <rect x="60" y="76" width="27" height="20" rx="7" fill="none" stroke="#302a25" stroke-width="3"/>
+                            <rect x="94" y="76" width="27" height="20" rx="7" fill="none" stroke="#302a25" stroke-width="3"/>
+                            <path d="M87 83 H94" stroke="#302a25" stroke-width="3"/>
+
+                            <circle cx="74" cy="85" r="3" fill="#29221d"/>
+                            <circle cx="106" cy="85" r="3" fill="#29221d"/>
+
+                            <path d="M79 108 Q90 117 102 108" stroke="#8d5142" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Aariz</h3>
+
+                    <span class="team-role">Developer & UI/UX Designer</span>
+
+                </div>
+
+
+                <!-- SRIMAN -->
+
+                <div class="team-card">
+
+                    <div class="avatar">
+
+                        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+
+                            <circle cx="90" cy="90" r="90" fill="#f3dcb3"/>
+
+                            <path d="M20 180 Q32 125 90 125 Q148 125 160 180" fill="#293746"/>
+
+                            <path d="M70 127 L90 155 L110 127" fill="#f3eee5"/>
+
+                            <ellipse cx="90" cy="83" rx="43" ry="51" fill="#e7b68b"/>
+
+                            <path d="M47 78 Q39 19 92 24 Q145 18 135 83 L122 56 Q100 70 67 57 L54 91Z" fill="#382721"/>
+
+                            <path d="M52 56 Q66 19 108 29 Q133 36 139 64 Q111 47 91 49 Q66 45 52 56" fill="#382721"/>
+
+                            <path d="M67 85 Q74 79 81 85" stroke="#29221d" stroke-width="3" fill="none"/>
+                            <path d="M99 85 Q106 79 113 85" stroke="#29221d" stroke-width="3" fill="none"/>
+
+                            <path d="M78 108 Q90 120 103 108" stroke="#8d5142" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Sriman</h3>
+
+                    <span class="team-role">Content Writer</span>
+
+                </div>
+
+
+                <!-- CASMIRO -->
+
+                <div class="team-card">
+
+                    <div class="avatar">
+
+                        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+
+                            <circle cx="90" cy="90" r="90" fill="#efd7ad"/>
+
+                            <path d="M22 180 Q35 125 90 125 Q145 125 158 180" fill="#30343c"/>
+
+                            <path d="M60 130 L90 157 L120 130" fill="#e3b28a"/>
+
+                            <ellipse cx="90" cy="83" rx="43" ry="51" fill="#e8b78d"/>
+
+                            <path d="M46 79 Q38 18 92 24 Q145 18 135 82 L123 56 Q100 72 66 57 L53 92Z" fill="#28211e"/>
+
+                            <path d="M51 57 Q68 17 111 29 Q134 36 139 63 Q112 48 90 49 Q65 45 51 57" fill="#28211e"/>
+
+                            <ellipse cx="74" cy="85" rx="4" ry="5" fill="#29221d"/>
+                            <ellipse cx="106" cy="85" rx="4" ry="5" fill="#29221d"/>
+
+                            <path d="M79 108 Q90 117 102 108" stroke="#8d5142" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Casmiro</h3>
+
+                    <span class="team-role">Tester & Presenter</span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR MISSION -->
+
+        <section class="mission-section">
+
+            <div class="mission-icon">◎</div>
+
+            <div>
+                <h2>Our Mission</h2>
+
+                <p>
+                    Our mission is to empower students through
+                    accessible resources, interactive tools and
+                    a supportive learning community. We believe
+                    that together, we can achieve more.
+                </p>
+            </div>
+
+        </section>
+        <!-- CONTACT US -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>Have questions or suggestions? We'd love to hear from you!</p>
+
+   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=classbridge@gmail.com&su=Contact%20ClassBridge"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="contact-button">
+    classbridge@gmail.com
+</a>
+</section>
+
+    </main>
+
+
+    <footer class="about-footer">
+        © 2026 ClassBridge | Learn. Practise. Succeed.
+    </footer>
+
+
+</body>
+</html>
